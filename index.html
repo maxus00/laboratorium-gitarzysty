@@ -207,6 +207,8 @@ input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); ou
 .tuner-gauge{position:relative;margin:20px 8px 4px;height:24px;border-radius:12px;border:1px solid #53677e;background:linear-gradient(90deg,#304865,#365c77 45%,#236e66 47%,#236e66 53%,#6e5074 55%,#503c63)}
 .tuner-center{position:absolute;height:34px;width:2px;left:50%;top:-6px;background:var(--text);opacity:.8}
 #tunerNeedle{position:absolute;top:-6px;height:34px;width:5px;border-radius:4px;transform:translateX(-50%);background:var(--gold);box-shadow:0 0 0 2px #0b1220}
+.tuner-gauge[data-state=held] #tunerNeedle{background:#aaa;opacity:.5}
+.tuner-gauge[data-state=held]~.tuner-direction{color:#c3cbd2}
 .tuner-gauge[data-state=ok] #tunerNeedle{background:var(--green)}
 .tuner-gauge[data-state=ok]{border-color:var(--green)}
 .tuner-ticks{display:flex;justify-content:space-between;margin:0 0 9px;color:var(--muted);font-size:.77rem}
@@ -362,7 +364,7 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
 <body><main>
 <header><div class="tag">GITARA / TEORIA W PRAKTYCE</div><h1>Koło kwintowe<span style="color:var(--gold)">.</span></h1><p class="header-intro">Wybierz tonację, zobacz jej rodzinę akordów i znajdź odpowiednie dźwięki na gryfie. Zrozum zasady zamiast uczyć się tabel na pamięć.</p></header>
 <details class="manual-panel" id="manual">
- <summary><span class="manual-icon" aria-hidden="true">?</span> Instrukcja i udostępnianie <span class="manual-version">v20 · WWW</span></summary>
+ <summary><span class="manual-icon" aria-hidden="true">?</span> Instrukcja i udostępnianie <span class="manual-version">v22 · mikrofon · WWW</span></summary>
  <div class="manual-body">
   <h2>Jak korzystać z aplikacji</h2><p>Samodzielny przewodnik do nauki teorii muzyki i ćwiczeń gitarowych. Wersja internetowa nie wymaga konta do ćwiczeń. Po przygotowaniu trybu offline można z niej korzystać bez internetu, o ile przeglądarka zachowała pliki. Mikrofon wymaga zezwolenia zgodnej przeglądarki.</p>
   <div class="manual-sections">
@@ -374,7 +376,7 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
    <details class="manual-topic"><summary>4. Słownik akordów <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Wybierz prymę i jeden z 22 rodzajów akordów, w tym podstawowe, septymowe, nonowe i alterowane. Diagram pokazuje numer progu, strunę otwartą (○) i strunę pomijaną (×). Złoty punkt to pryma. Możesz odsłuchiwać poszczególne chwyty. W rozpoznawaniu własnego chwytu wybierz strój, pierwszy widoczny próg i dotknij odpowiednich pól. × wycisza, ○ oznacza pustą strunę; ponowne dotknięcie wybranego progu wycisza strunę. Zmiana zakresu nie usuwa zaznaczeń. Program pokazuje wszystkie dokładne dopasowania w swoim słowniku, najniższy dźwięk i osobno ewentualne chwyty bez kwinty. Jeśli dźwięki pasują do kilku nazw, nie zawsze można wybrać jedną bez kontekstu muzycznego.</p></details>
    <details class="manual-topic"><summary>5. Gryf i skale <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Wybieraj skale modalne, pentatoniki, bluesowe i inne popularne skale. Wskaż prymę tonacji, aktualnego akordu, skali ćwiczenia, relatywną albo niezależny dźwięk. Złoty = pryma, zielony = składnik akordu, niebieski = pozostałe dźwięki skali, fioletowy obrys = dźwięk charakterystyczny. Na telefonie możesz wybrać 6 progów lub przewinąć pełny gryf. Widok lustrzany odwraca kierunek gryfu.</p></details>
    <details class="manual-topic"><summary>6. Rytmy i metronom <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Wybierz przykład rytmiczny, ustaw BPM i uruchom wizualny metronom. Włącz „Klik metronomu”, jeżeli chcesz słyszeć puls. Możesz zaznaczyć główne uderzenia lub wszystkie podziały. Suwak głośności metronomu działa także w looperze i jest niezależny od odsłuchu akordów. Ustaw od 0 do 250%, zaczynając od niższej głośności urządzenia. Strzałki pokazują kierunek bicia; – oznacza brak uderzenia. Metronom nie odtwarza progresji akordów. Zatrzymanie działa niezależnie od odsłuchu nut. Jeżeli klik zniknie mimo zaznaczenia i głośności powyżej 0%, podczas pracy metronomu naciśnij „Przywróć klik”. Komunikat rozróżnia uruchomiony klik, wyciszenie i zatrzymaną sesję audio; nie potwierdza fizycznego dźwięku głośnika.</p></details>
-   <details class="manual-topic"><summary>7. Inteligentny looper (beta) <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Wybierz wejście, metrum, liczbę taktów, przybliżony BPM i liczbę powtórzeń (najlepiej trzy). Główne ustawienia, wizualny puls, licznik taktów, przyciski próby metronomu i nagrania są tuż obok siebie. Wybór wejścia, odliczanie i dodatkowe przełączniki rozwiń w „Wejście, odliczanie i opcje nagrywania”. Naciśnij „Nagraj własną grę”; po czasie przygotowania metronom może odliczyć jeden lub dwa takty. Złota jedynka oznacza początek taktu. Włącz opcjonalny klik w słuchawkach, by nie nagrać go mikrofonem. Gdy zacznie się pierwszy takt gry, zagraj ten sam fragment kilka razy i przestań. W trybie prowadzonym analiza używa ustawionego tempa i zaplanowanego początku jako punktów odniesienia, nie wyrównuje jednak automatycznie każdego dźwięku. Program próbuje wykryć moment podobieństwa w nagraniu oraz wybrać jeden cykl. Przy niepewnym wyniku odsłuchaj i przesuń początek lub koniec. Jeśli opcja automatycznego odtwarzania jest aktywna, pętla startuje po rozpoznaniu o podwyższonej pewności. Możesz też wczytać własny plik audio, nadać pętli nazwę i zapisać ją jako WAV PCM 16-bit. Aby użyć zapisanego pliku bez ponownego wyszukiwania powtórzeń, wybierz „Wczytaj gotową pętlę”. WAV zapisany w aplikacji zawiera również metrum, liczbę taktów i ustawione BPM. Podczas odtwarzania ustaw głośność pętli do 1600%; przy głośnym nagraniu program ograniczy wzmocnienie na podstawie największej próbki. Domyślnie WAV zachowuje poziom nagrania. Jeśli chcesz zapisać głośniejszy plik, zaznacz „Zapisz WAV z ustawioną głośnością”. Nie zmienia to oryginału. Odtwarzacz standardowy odtworzy jeden cykl; ustaw powtarzanie utworu, aby grał w pętli. Poziom sygnału nie oznacza rozpoznania akordów. Funkcja wymaga uprawnienia mikrofonu, a interfejs USB musi być widoczny dla przeglądarki. Na iPhonie/iPadzie podgląd może blokować mikrofon niezależnie od programu. Wybierz „Sprawdź mikrofon / wejścia” (nic nie zapisuje). Sukces potwierdza uzyskanie aktywnego wejścia, nie jakość nagrania. Jeśli test nie działa, zobacz sekcję 12 instrukcji. Przetwarzanie odbywa się lokalnie, bez przesyłania nagrania. Po odświeżeniu strony niezapisany materiał zniknie. Przejście w tło kończy nagrywanie i zatrzymuje odtwarzanie; analiza nie uruchamia wówczas samoczynnie pętli. Wybierz „Usuń z pamięci”, aby także anulować trwającą analizę.</p></details><details class="manual-topic"><summary>8. Konfigurator podkładu <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Wybierz styl, tonikę, klasyczny schemat harmonii, metrum, rytm i BPM. Podgląd bez dźwięku pomaga śledzić takty. „Ustaw looper i metronom” przenosi rytm, tempo i liczbę taktów do ćwiczenia lub do wczytania własnego gotowego nagrania. Nadaj ustawieniom nazwę i zapisz plik JSON, żeby przywrócić styl, tonikę, schemat, rytm, BPM i brzmienie. JSON nie zawiera dźwięku — do zapisu własnego lub gotowego nagrania służy WAV w looperze. Plik nie generuje jeszcze muzycznego podkładu; potrzebna jest osobna funkcja Sound.</p></details><details class="manual-topic"><summary>9. Sprawdzian <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Rozwiązuj krótkie pytania dotyczące aktualnej tonacji. „Następne pytanie” zmienia zadanie bez zmiany tonacji.</p></details>
+   <details class="manual-topic"><summary>7. Inteligentny looper (beta) <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Wybierz wejście, metrum, liczbę taktów, przybliżony BPM i liczbę powtórzeń (najlepiej trzy). Główne ustawienia, wizualny puls, licznik taktów, przyciski próby metronomu i nagrania są tuż obok siebie. Wybór wejścia, odliczanie i dodatkowe przełączniki rozwiń w „Wejście, odliczanie i opcje nagrywania”. Naciśnij „Nagraj własną grę”; po czasie przygotowania metronom może odliczyć jeden lub dwa takty. Złota jedynka oznacza początek taktu. Włącz opcjonalny klik w słuchawkach, by nie nagrać go mikrofonem. Jeśli chcesz ograniczyć stałe szumy (np. wentylator), zaznacz „Redukcja szumu mikrofonu” i zachowaj ciszę przez minimum 2 s odliczania. Po nagraniu porównaj „Oryginał” i „Po redukcji szumu”. Filtr nie usuwa głosów ani innych instrumentów; obie wersje mają te same granice, a eksport WAV zapisuje wybraną wersję. Przy braku wiarygodnej próbki tła lub dużym nagraniu pozostaje oryginał. Gdy zacznie się pierwszy takt gry, zagraj ten sam fragment kilka razy i przestań. W trybie prowadzonym analiza używa ustawionego tempa i zaplanowanego początku jako punktów odniesienia, nie wyrównuje jednak automatycznie każdego dźwięku. Program próbuje wykryć moment podobieństwa w nagraniu oraz wybrać jeden cykl. Przy niepewnym wyniku odsłuchaj i przesuń początek lub koniec. Jeśli opcja automatycznego odtwarzania jest aktywna, pętla startuje po rozpoznaniu o podwyższonej pewności. Możesz też wczytać własny plik audio, nadać pętli nazwę i zapisać ją jako WAV PCM 16-bit. Aby użyć zapisanego pliku bez ponownego wyszukiwania powtórzeń, wybierz „Wczytaj gotową pętlę”. WAV zapisany w aplikacji zawiera również metrum, liczbę taktów i ustawione BPM. Podczas odtwarzania ustaw głośność pętli do 1600%; przy głośnym nagraniu program ograniczy wzmocnienie na podstawie największej próbki. Domyślnie WAV zachowuje poziom nagrania. Jeśli chcesz zapisać głośniejszy plik, zaznacz „Zapisz WAV z ustawioną głośnością”. Nie zmienia to oryginału. Odtwarzacz standardowy odtworzy jeden cykl; ustaw powtarzanie utworu, aby grał w pętli. Poziom sygnału nie oznacza rozpoznania akordów. Funkcja wymaga uprawnienia mikrofonu, a interfejs USB musi być widoczny dla przeglądarki. Na iPhonie/iPadzie podgląd może blokować mikrofon niezależnie od programu. Wybierz „Sprawdź mikrofon / wejścia” (nic nie zapisuje). Sukces potwierdza uzyskanie aktywnego wejścia, nie jakość nagrania. Jeśli test nie działa, zobacz sekcję 12 instrukcji. Przetwarzanie odbywa się lokalnie, bez przesyłania nagrania. Po odświeżeniu strony niezapisany materiał zniknie. Przejście w tło kończy nagrywanie i zatrzymuje odtwarzanie; analiza nie uruchamia wówczas samoczynnie pętli. Wybierz „Usuń z pamięci”, aby także anulować trwającą analizę.</p></details><details class="manual-topic"><summary>8. Konfigurator podkładu <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Wybierz styl, tonikę, klasyczny schemat harmonii, metrum, rytm i BPM. Podgląd bez dźwięku pomaga śledzić takty. „Ustaw looper i metronom” przenosi rytm, tempo i liczbę taktów do ćwiczenia lub do wczytania własnego gotowego nagrania. Nadaj ustawieniom nazwę i zapisz plik JSON, żeby przywrócić styl, tonikę, schemat, rytm, BPM i brzmienie. JSON nie zawiera dźwięku — do zapisu własnego lub gotowego nagrania służy WAV w looperze. Plik nie generuje jeszcze muzycznego podkładu; potrzebna jest osobna funkcja Sound.</p></details><details class="manual-topic"><summary>9. Sprawdzian <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Rozwiązuj krótkie pytania dotyczące aktualnej tonacji. „Następne pytanie” zmienia zadanie bez zmiany tonacji.</p></details>
    <details class="manual-topic"><summary>10. Tuner gitarowy <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Wybierz strój i częstotliwość A4 (domyślnie 440 Hz). Uruchom tuner i zezwól na mikrofon. Graj pojedynczą pustą strunę; automatyczny tryb wybierze najbliższy cel, a dotknięcie jednej z sześciu strun włącza strojenie ręczne. W trybie chromatycznym wyświetlany jest najbliższy półton. Wskaźnik pokazuje odchylenie w centach (100 centów = półton), na zielono około ±3 centów. Jeśli sygnał jest daleko od celu, sprawdź strunę i oktawę zamiast na ślepo zwiększać naciąg. Strój tunera jest niezależny od stroju rozpoznawania chwytów; zwykły słownik chwytów i gryf skal pozostają w standardzie E. Miernik „Sygnał wejściowy” pokazuje, czy dźwięk dociera niezależnie od ustalenia wysokości. Gdy sygnał nie dochodzi, sprawdź wybrane wejście w looperze i zgodę mikrofonu; gdy sygnał dochodzi, graj pojedynczą strunę. Mikrofon jest używany lokalnie, bez zapisu nagrania; zatrzymanie i przejście w tło zwalniają go. Jeśli lokalny czytnik HTML na iPhonie/iPadzie blokuje mikrofon, tuner wymaga przeglądarki obsługującej dostęp do mikrofonu. Wybrane wejście z panelu loopera można użyć także do strojenia.</p></details><details class="manual-topic"><summary>11. Udostępnianie aplikacji <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Przekaż znajomym plik <strong>Kolo-kwintowe-gitara.html</strong> jako załącznik lub plik z chmury. Nie muszą mieć konta ChatGPT.</p><ul>
     <li><b>Windows / macOS:</b> pobierz plik i otwórz go w Chrome, Edge, Firefox lub Safari. Nie otwieraj jako tekst w edytorze.</li>
     <li><b>Android:</b> pobierz do Pobranych i użyj „Otwórz za pomocą” → przeglądarka, jeśli jest dostępna. Gdy system pokaże jedynie kod lub statyczny podgląd, użyj lokalnego czytnika HTML z obsługą JavaScript.</li>
@@ -383,7 +385,7 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
    </ul><p>Jeśli odsłuch nie działa, najpierw włącz go przyciskiem, sprawdź głośność i upewnij się, że plik otwarto z obsługą JavaScript oraz Web Audio.</p></details>
    <details class="manual-topic"><summary>12. Mikrofon na iPadzie i iPhonie <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p>Podgląd pliku może nie udostępniać mikrofonu, choć odtwarza dźwięk. HTML nie może nadać sobie uprawnień aplikacji. Jeśli czytnik widnieje w Ustawienia → Prywatność i ochrona → Mikrofon, zezwól tylko tej aplikacji. Jeśli nie widnieje lub nadal nie działa, skorzystaj z Safari i adresu HTTPS lub localhost. Nie wyłączaj zabezpieczeń urządzenia.</p><p><strong>iPad bez publikowania:</strong> utwórz oddzielny folder w Plikach zawierający wyłącznie kopię HTML. Lokalny serwer może udostępnić ten folder pod adresem localhost, a Safari otworzyć go obok aplikacji serwera w widoku dwóch okien. Wybieraj adres localhost, nie adres IP sieci Wi-Fi; nie udostępniaj całego iCloud ani katalogu nagrań. Zatrzymaj serwer po ćwiczeniach. Test na fizycznym iPadzie jest potrzebny, aby potwierdzić dostęp.</p><p><strong>Awaryjnie:</strong> w Dyktafonie nagraj trzy powtórzenia tej samej frazy. Zakończ nagranie, wybierz Udostępnij → Zachowaj w Plikach. W looperze ustaw właściwe metrum, tempo i liczbę taktów, a następnie „Wczytaj nagranie” (nie „Wczytaj gotową pętlę”). Program spróbuje sam znaleźć jeden cykl. Nie usuwaj oryginału.</p></details>
   </div>
-  <div class="manual-change"><strong>Aktualizacja v20:</strong> metronom kontroluje stan i postęp zegara audio, uruchamia klik po ponownym starcie i oferuje przycisk „Przywróć klik”. W v19: tuner używa wspólnego dostępu do mikrofonu z looperem, miernik wskazuje obecność sygnału niezależnie od rozpoznania struny, a uruchomienie analizy po zgodzie na mikrofon jest ponawiane. W v18: bezpośrednie przeciąganie znaczników P/K na przebiegu, pola czasu przyjazne klawiaturze i zwarty panel odliczania/nagrywania. W v17: niezależna regulacja głośności pętli do 1600% (z limitem szczytów), metronomu do 250% i opcjonalny zapis WAV z ustawioną głośnością. Nagrywanie, zapis i import v16 potwierdzone na rzeczywistym iPadzie w Safari przez a-Shell. W v16: test dostępu do mikrofonu bez zapisu, rozróżnienie blokady czytnika, uprawnień i braku obsługi nagrywania. Instrukcja lokalnego uruchomienia w Safari. W v15: dwa widoki (kompaktowy i pełny), szybki wybór sekcji, rozwijane objaśnienia i globalny pasek aktywnych ćwiczeń. Zachowano rozpoznawanie chwytów v14 i tuner v13. Zachowano zapis nazwanych pętli WAV i konfiguracji podkładów JSON z v12. Generowanie gotowego dźwięku podkładu pozostaje niedostępne. Instrukcja jest integralną częścią aplikacji i podlega aktualizacji przy rozbudowie programu.</div>
+  <div class="manual-change"><strong>Aktualizacja v22:</strong> tuner stabilizuje wskazanie i rozróżnia słaby sygnał, szum i zanik dźwięku. Ostatni pomiar pozostaje przez chwilę oznaczony jako nieaktualny; strojenie wykonuj tylko przy aktualnym pomiarze. Dostępne są trzy czułości i wybór struny. Mikrofon analizowany lokalnie, bez zapisu. Looper ma opcjonalną redukcję stałego szumu i dudnienia, z pomiarem tła podczas odliczania oraz wyborem oryginału lub wersji po redukcji w odsłuchu i eksporcie WAV. <strong>Aktualizacja v20:</strong> metronom kontroluje stan i postęp zegara audio, uruchamia klik po ponownym starcie i oferuje przycisk „Przywróć klik”. W v19: tuner używa wspólnego dostępu do mikrofonu z looperem, miernik wskazuje obecność sygnału niezależnie od rozpoznania struny, a uruchomienie analizy po zgodzie na mikrofon jest ponawiane. W v18: bezpośrednie przeciąganie znaczników P/K na przebiegu, pola czasu przyjazne klawiaturze i zwarty panel odliczania/nagrywania. W v17: niezależna regulacja głośności pętli do 1600% (z limitem szczytów), metronomu do 250% i opcjonalny zapis WAV z ustawioną głośnością. Nagrywanie, zapis i import v16 potwierdzone na rzeczywistym iPadzie w Safari przez a-Shell. W v16: test dostępu do mikrofonu bez zapisu, rozróżnienie blokady czytnika, uprawnień i braku obsługi nagrywania. Instrukcja lokalnego uruchomienia w Safari. W v15: dwa widoki (kompaktowy i pełny), szybki wybór sekcji, rozwijane objaśnienia i globalny pasek aktywnych ćwiczeń. Zachowano rozpoznawanie chwytów v14 i tuner v13. Zachowano zapis nazwanych pętli WAV i konfiguracji podkładów JSON z v12. Generowanie gotowego dźwięku podkładu pozostaje niedostępne. Instrukcja jest integralną częścią aplikacji i podlega aktualizacji przy rozbudowie programu.</div>
   <button type="button" id="manualClose">Zamknij instrukcję</button>
  </div>
 </details>
@@ -473,6 +475,7 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
   <label class="label" for="tunerPreset">Strój</label><select id="tunerPreset"></select>
   <label class="label" for="tunerA4">Kalibracja A4 (Hz)</label><input id="tunerA4" type="number" min="430" max="450" step="1" value="440" inputmode="numeric">
  </div>
+ <div class="tuner-settings"><label class="label" for="tunerSensitivity">Czułość</label><select id="tunerSensitivity"><option value="auto">Automatyczna</option><option value="high">Wysoka · cicha gitara</option><option value="low">Niska · hałaśliwe otoczenie</option></select></div>
  <div class="tuner-console">
   <div class="tuner-display">
    <div class="tuner-reading"><strong id="tunerNote">–</strong><span id="tunerHz">– Hz</span></div>
@@ -546,6 +549,7 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
   <label class="practice-volume" for="loopGuideVolume"><span>Głośność metronomu <output id="loopGuideVolumeValue" for="loopGuideVolume">100%</output></span><input id="loopGuideVolume" type="range" min="0" max="250" step="5" value="100"></label>
   <div id="loopBeatStrip" class="loop-beat-strip" aria-label="Uderzenia metronomu"></div>
   <p id="loopGuideStatus" class="loop-guide-status" role="status">Złota jedynka oznacza początek każdego taktu.</p>
+  <label class="loop-guide-check"><input type="checkbox" id="loopDenoise"> Redukcja szumu mikrofonu (opcjonalna)</label><p class="subtext">Po włączeniu zachowaj ciszę przez odliczanie. Filtr ogranicza stały szum, np. wentylatora, i niskie dudnienie po nagraniu. Nie izoluje głosu ani innych instrumentów.</p>
   <div class="loop-live-actions"><div class="loop-record-controls"><button type="button" id="loopRecord">● Nagraj własną grę</button><button type="button" id="loopRecordStop" disabled>Zakończ nagranie</button></div><div class="loop-preview-controls"><button id="loopGuidePreview" type="button">Próba metronomu</button><button id="loopGuidePreviewStop" type="button" disabled>Zatrzymaj próbę</button></div></div>
   <div class="looper-state" role="status"><div id="loopStatus">Gotowy do nagrania lub importu.</div><div class="looper-timer" id="loopTimer">0:00</div><div class="loop-meter" aria-label="Poziom sygnału"><i id="loopMeterBar"></i></div></div>
  </div>
@@ -556,11 +560,12 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
   <div class="row"><label class="label" for="loopCountInBars">Odliczanie muzyczne</label><select id="loopCountInBars"><option value="0">Bez taktu przygotowawczego</option><option value="1" selected>1 takt przygotowawczy</option><option value="2">2 takty przygotowawcze</option></select></div>
   <div class="row loop-checks"><label><input type="checkbox" id="loopAutoStop" checked> Automatycznie zakończ nagranie</label><label><input type="checkbox" id="loopAutoPlay" checked> Odtwarzaj po pewnym wykryciu</label><label><input type="checkbox" id="loopSmooth" checked> Wygładź granice (5 ms)</label></div>
   <div class="looper-plan strip" id="loopPlan"></div>
-  <details class="educational-detail"><summary>Jak działa odliczanie <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p class="subtext">Najpierw czas na przygotowanie, potem liczony takt przygotowawczy. Nagranie obejmuje także krótki wstęp, żeby nie urwać pierwszego dźwięku; analiza zaczyna się w pobliżu zaplanowanego początku gry. Klik włączaj najlepiej w słuchawkach, żeby mikrofon nie nagrał metronomu. W trybie swobodnym można grać bez prowadzenia.</p></details>
+  <details class="educational-detail"><summary>Jak działa odliczanie <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p class="subtext">Najpierw czas na przygotowanie, potem liczony takt przygotowawczy. Nagranie obejmuje także krótki wstęp, żeby nie urwać pierwszego dźwięku; analiza zaczyna się w pobliżu zaplanowanego początku gry. Klik włączaj najlepiej w słuchawkach, żeby mikrofon nie nagrał metronomu. Opcjonalna redukcja szumu wymaga ciszy podczas odliczania (minimum 2 s). Odsłuch i WAV mają przełącznik oryginał/po redukcji; filtr działa po nagraniu bez zmian tempa i granic. W trybie swobodnym można grać bez prowadzenia.</p></details>
  </details>
  <div class="loop-import-controls"><label class="loop-file" for="loopFile">Wczytaj nagranie <input type="file" id="loopFile" accept="audio/*,.wav,.m4a,.mp3,.ogg,.webm"></label><label class="loop-file" for="loopReadyFile">Wczytaj gotową pętlę (bez analizy) <input type="file" id="loopReadyFile" accept="audio/*,.wav,.m4a,.mp3,.ogg,.webm"></label></div>
  <p class="subtext">Nagrywanie lokalne, bez automatycznego zapisu. Mikrofon tylko za zgodą.</p><details class="educational-detail"><summary>Prywatność i mikrofon <span class="detail-expand"> · rozwiń opis</span><span class="detail-collapse"> · zwiń opis</span></summary><p class="subtext" id="loopPrivacy">Dźwięk jest analizowany na Twoim urządzeniu. Program nie wysyła nagrania do sieci ani nie zapisuje go automatycznie. Mikrofon jest używany tylko po zgodzie i wyłączany przed odtwarzaniem. Podglądy lokalne na iPhonie mogą nie udostępniać wejścia mikrofonowego — wówczas skorzystaj z pliku audio nagranego np. Dyktafonem.</p></details>
  <div id="loopResult" hidden>
+  <div id="loopNoiseResult" hidden><label class="label" for="loopNoiseMode">Wersja nagrania (odsłuch i WAV)</label><select id="loopNoiseMode"><option value="filtered">Po redukcji szumu</option><option value="original">Oryginał (bez filtra)</option></select></div><p id="loopNoiseStatus" class="subtext" role="status"></p>
   <div class="strip loop-analysis"><strong id="loopConfidence">Wynik analizy</strong><p id="loopAnalysis"></p></div>
   <p class="subtext loop-wave-instruction">Przeciągnij znaczniki P (początek) i K (koniec) wzdłuż wykresu. Dokładniej: przyciski ±0,05 s lub wpisany czas.</p>
   <div class="wave-area" id="loopWaveArea"><svg id="loopWave" viewBox="0 0 640 145" role="img" aria-label="Przebieg nagrania i zaznaczona pętla"></svg>
@@ -1636,8 +1641,68 @@ async function analyzeLoopAsync(buffer, config, token) {
  return analyzeLoopBuffer(buffer,config);
 }
 
+/* Optional looper noise reduction. The mic stays raw; no data leaves the device.
+   Estimate stationary noise from the silent countdown; never hard-gate guitar tails.
+   Each overlapping window is processed and reconstructed, without retiming. */
+const LOOP_NR_SIZE=2048;
+function loopNoiseWindow(N){
+ const w=new Float64Array(N);
+ for(let i=0;i<N;i++)w[i]=Math.sqrt(.5-.5*Math.cos(2*Math.PI*i/N));
+ return w;
+}
+function makeLoopNoiseProfile(frames,rate){
+ const N=LOOP_NR_SIZE;
+ if(!Number.isFinite(rate)||rate<8000||rate>192000||frames.length<6)return null;
+ const usable=frames.filter(f=>f.length===N&&f.every(Number.isFinite)).map(f=>({f,p:f.reduce((a,b)=>a+b*b,0)/N})).sort((a,b)=>a.p-b.p);
+ if(usable.length<6)return null;
+ const selected=usable.slice(0,Math.max(4,Math.min(16,Math.floor(usable.length*.7))));
+ const win=loopNoiseWindow(N),re=new Float64Array(N),im=new Float64Array(N),power=new Float64Array(N/2+1);
+ for(const {f} of selected){
+  for(let j=0;j<N;j++){re[j]=f[j]*win[j];im[j]=0;}
+  fftInPlace(re,im);
+  for(let k=0;k<power.length;k++)power[k]+=(re[k]*re[k]+im[k]*im[k])/selected.length;
+ }
+ return {rate,power};
+}
+function* reduceLoopNoiseChannel(input,output,profile){
+ const N=LOOP_NR_SIZE,H=N/2,win=loopNoiseWindow(N),re=new Float64Array(N),im=new Float64Array(N);
+ const noise=profile.power;
+ // Modest subtraction, gain floor (-9 dB amplitude), gentle low-frequency
+ // roll-off below the guitar range. Attack/decay preserved, no silence gate.
+ for(let start=-H,frame=0;start<input.length;start+=H,frame++){
+  for(let j=0;j<N;j++){const i=start+j;re[j]=(i>=0&&i<input.length?input[i]:0)*win[j];im[j]=0;}
+  fftInPlace(re,im);
+  for(let k=0;k<=H;k++){
+   const power=re[k]*re[k]+im[k]*im[k],hz=k*profile.rate/N;
+   let gain=Math.sqrt(Math.max(.12,1-1.10*noise[k]/Math.max(1e-20,power)));
+   const low=hz===0?.12:hz/Math.hypot(hz,28);
+   gain*=low;
+   re[k]*=gain;im[k]*=gain;
+   if(k>0&&k<H){re[N-k]*=gain;im[N-k]*=gain;}
+  }
+  // Inverse FFT via conjugation. A sqrt-Hann pair normalizes two overlapping windows.
+  for(let j=0;j<N;j++)im[j]=-im[j];
+  fftInPlace(re,im);
+  for(let j=0;j<N;j++){const i=start+j;if(i>=0&&i<input.length){output[i]+=re[j]*win[j]/N;}}
+  if(frame%32===31)yield;
+ }
+ // The periodic sqrt-Hann pair sums to exactly one, also at both padded edges.
+ for(let i=0;i<input.length;i++){const x=output[i];output[i]=Number.isFinite(x)?Math.max(-1,Math.min(1,x)):0;}
+}
+async function reduceLoopNoiseBuffer(context,buffer,profile,token){
+ if(!profile||profile.rate!==buffer.sampleRate||buffer.numberOfChannels>2||buffer.numberOfChannels<1)return null;
+ if(buffer.length*buffer.numberOfChannels>8000000)return null;
+ const result=context.createBuffer(buffer.numberOfChannels,buffer.length,buffer.sampleRate);
+ for(let c=0;c<buffer.numberOfChannels;c++){
+  const steps=reduceLoopNoiseChannel(buffer.getChannelData(c),result.getChannelData(c),profile);
+  for(const _ of steps){await new Promise(r=>setTimeout(r,0));if(token!==loopAnalysisToken)throw Error('Redukcja anulowana');}
+ }
+ return result;
+}
+
 // The current decoded take and its selection (never modify the original samples).
 let loopBuffer = null, loopSavedGuideStart = null, loopWavePeaks = null;
+let loopRawTake=null,loopFilteredTake=null,loopNoiseFrames=[];
 let loopBounds = { start: 0, end: 1 };
 let loopWaveRenderedPeaks=null;
 // Playback lifecycle; token invalidates pending asynchronous starts.
@@ -1653,7 +1718,7 @@ let loopRecordingContextReady = false, loopDevicePending = false;
 function loopStatus(s){$('loopStatus').textContent=s}
 function updateLoopButtons(){
  const active=loopRecordState!=='idle';
- for(const id of ['loopInput','loopBars','loopMeter','loopBpm','loopUseMetronome','loopRepeats','loopDelay'])$(id).disabled=active;
+ for(const id of ['loopInput','loopBars','loopMeter','loopBpm','loopUseMetronome','loopRepeats','loopDelay','loopDenoise','loopNoiseMode'])$(id).disabled=active;
  $('loopRecord').disabled=active||loopDevicePending;$('loopDevices').disabled=active||loopDevicePending;$('loopFile').disabled=active||loopDevicePending;$('loopReadyFile').disabled=active||loopDevicePending;$('loopRecordStop').disabled=!['request','countdown','recording'].includes(loopRecordState);$('loopRecordStop').textContent=loopRecordState==='countdown'||loopRecordState==='request'?'Anuluj':'Zakończ nagranie';
  $('loopPlay').disabled=active||!loopBuffer||!!loopSource||loopPlayPending;$('loopPlayStop').disabled=!loopSource&&!loopPlayPending;
  $('loopAnalyze').disabled=active||!loopBuffer;$('loopSave').disabled=active||!loopBuffer;$('loopShare').disabled=active||!loopBuffer;$('loopName').disabled=active;
@@ -1668,7 +1733,7 @@ function stopCaptureNodes(){
  stopLoopGuide();
  if(loopMonitorTimer)clearInterval(loopMonitorTimer);loopMonitorTimer=0;if(loopCountdownTimer)clearInterval(loopCountdownTimer);loopCountdownTimer=0;
  if(loopMonitorSource)try{loopMonitorSource.disconnect()}catch(_){}
- loopMonitorSource=null;loopAnalyser=null;loopMonitorData=null;
+ loopMonitorSource=null;loopAnalyser=null;loopMonitorData=null;loopNoiseFrames=[];
  stopTracks(loopStream)
  loopStream=null;$('loopMeterBar').style.width='0%';
 }
@@ -1712,7 +1777,7 @@ function selectEnergyThreshold(){
 function captureMonitor(config,token){
  if(token!==loopCaptureToken)return;
  const rms=updateLoopSignal(),now=performance.now()/1000;
- if(loopRecordState==='countdown'){if(loopNoise.length<100)loopNoise.push(rms);return}
+ if(loopRecordState==='countdown'){if(loopNoise.length<100)loopNoise.push(rms);if(config.noiseReduction&&loopAnalyser&&loopMonitorData?.length===LOOP_NR_SIZE&&audioContext?.state==='running'&&typeof loopAnalyser.getFloatTimeDomainData==='function'&&loopNoiseFrames.length<100)loopNoiseFrames.push(loopMonitorData.slice());return}
  if(loopRecordState!=='recording')return;
  const musicStart=config.guided&&Number.isFinite(config.guideStart)?loopRecordEpoch+config.guideStart:loopRecordEpoch;const elapsed=now-musicStart;$('loopTimer').textContent=fmtLoopTime(elapsed);if(elapsed<-.10)return;
  const threshold=selectEnergyThreshold();
@@ -1737,7 +1802,7 @@ async function beginLoopCapture(){
  if(loopRecordState!=='idle'||loopDevicePending||documentHidden())return;
  if(microphoneAvailability(true)!=='available'){loopStatus(microphoneHint(true)+' Możesz wczytać własne nagranie WAV/M4A/MP3.');return}
  stopTuner('Tuner zatrzymany przed nagrywaniem loopera.');stopLoopPlayback();stopLoopGuide();if(typeof rhythmRunning!=='undefined'&&rhythmRunning)stopRhythm();stopVoices();
- const config=loopConfig(),token=++loopCaptureToken;loopRecordState='request';loopAutoPlayAllowed=true;loopNoise=[];loopOnset=null;loopLastLoud=null;loopChunks=[];loopRecordingContextReady=false;updateLoopButtons();
+ const config=loopConfig(),token=++loopCaptureToken;config.noiseReduction=$('loopDenoise').checked===true;loopNoiseFrames=[];loopRecordState='request';loopAutoPlayAllowed=true;loopNoise=[];loopOnset=null;loopLastLoud=null;loopChunks=[];loopRecordingContextReady=false;updateLoopButtons();
  loopStatus('Oczekiwanie na zgodę na mikrofon.');$('loopTimer').textContent='0:00';
  let stream=null;
  try{
@@ -1745,8 +1810,15 @@ async function beginLoopCapture(){
   stream=await requestLiveMicrophone($('loopInput').value);
   if(token!==loopCaptureToken){for(const t of stream.getTracks())t.stop();return}
   loopStream=stream;loopRecordingContextReady=await contextPromise;
+  if(token===loopCaptureToken){
+   try{
+    const settings=stream.getAudioTracks().find(t=>t.readyState==='live')?.getSettings?.()||{};
+    const reported=[['noiseSuppression','redukcja przeglądarki'],['autoGainControl','automatyczne wzmocnienie'],['echoCancellation','redukcja echa']].filter(([key])=>typeof settings[key]==='boolean').map(([key,label])=>label+': '+(settings[key]?'włączona':'wyłączona'));
+    $('loopMicHint').textContent=reported.length?'Ustawienia mikrofonu zgłoszone przez przeglądarkę: '+reported.join(', ')+'.':'Przeglądarka nie raportuje ustawień przetwarzania wejścia audio.';
+   }catch(_){$('loopMicHint').textContent='Przeglądarka nie raportuje ustawień przetwarzania wejścia audio.'}
+  }
   if(token!==loopCaptureToken){for(const t of stream.getTracks())t.stop();return}
-  if(loopRecordingContextReady&&audioContext){try{loopMonitorSource=audioContext.createMediaStreamSource(stream);loopAnalyser=audioContext.createAnalyser();loopAnalyser.fftSize=1024;loopMonitorData=new Float32Array(loopAnalyser.fftSize);loopMonitorSource.connect(loopAnalyser)}catch(_){loopAnalyser=null}}
+  if(loopRecordingContextReady&&audioContext){try{loopMonitorSource=audioContext.createMediaStreamSource(stream);loopAnalyser=audioContext.createAnalyser();loopAnalyser.fftSize=config.noiseReduction?LOOP_NR_SIZE:1024;loopMonitorData=new Float32Array(loopAnalyser.fftSize);loopMonitorSource.connect(loopAnalyser)}catch(_){loopAnalyser=null}}
   await refreshLoopDevices(false);
   if(token!==loopCaptureToken)return;
   const mime=loopMime();loopRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
@@ -1763,12 +1835,15 @@ async function beginLoopCapture(){
   const launch=()=>{
    if(token!==loopCaptureToken||!loopRecorder||loopRecordState!=='countdown')return;
    if(loopCountdownTimer)clearInterval(loopCountdownTimer);loopCountdownTimer=0;
+   if(config.noiseReduction)try{config.noiseProfile=makeLoopNoiseProfile(loopNoiseFrames,audioContext?.sampleRate)}catch(_){config.noiseProfile=null}finally{loopNoiseFrames=[]}
    try{loopRecorder.start();loopRecordEpoch=performance.now()/1000;loopRecordState='recording';if(config.guided){config.guideStart=Math.max(0,startLoopGuide(config,false)-loopRecordEpoch)}updateLoopButtons();loopStatus(config.guided&&config.countInBars?'Takt przygotowawczy. Zacznij grać na pierwszą złotą jedynkę po odliczeniu.':'Nagrywanie. Zacznij grać — powtórz fragment '+config.repeats+' razy.');$('loopTimer').textContent='0:00'}catch(_){stopCaptureNodes();loopRecorder=null;loopRecordState='idle';loopStatus('Przeglądarka nie uruchomiła nagrywania. Wczytaj plik audio.');updateLoopButtons()}
   };
   loopMonitorTimer=setInterval(()=>captureMonitor(config,token),100);
-  if(config.delay>0){
-   const end=performance.now()+config.delay*1000;loopStatus('Przygotuj gitarę. Nagrywanie za '+config.delay+' s.');$('loopTimer').textContent=String(config.delay);
-   loopCountdownTimer=setInterval(()=>{let remaining=Math.max(0,Math.ceil((end-performance.now())/1000));if(!remaining)launch();else {$('loopTimer').textContent=String(remaining);loopStatus('Przygotuj gitarę. Nagrywanie za '+remaining+' s.')}},100);
+  const delay=config.noiseReduction?Math.max(2,config.delay):config.delay;
+  const preparation=config.noiseReduction?'Kalibracja szumu — nie graj. Nagrywanie za ':'Przygotuj gitarę. Nagrywanie za ';
+  if(delay>0){
+   const end=performance.now()+delay*1000;loopStatus(preparation+delay+' s.');$('loopTimer').textContent=String(delay);
+   loopCountdownTimer=setInterval(()=>{let remaining=Math.max(0,Math.ceil((end-performance.now())/1000));if(!remaining)launch();else {$('loopTimer').textContent=String(remaining);loopStatus(preparation+remaining+' s.')}},100);
   }else launch();
  }catch(err){
   if(stream)for(const t of stream.getTracks())t.stop();
@@ -1825,7 +1900,17 @@ async function acceptLoopAudio(source,config,fromCapture=false,readyLoop=false){
   if(token!==loopAnalysisToken)return;
   if(buffer.duration<.25)throw new Error('Nagranie jest zbyt krótkie.');
   if(buffer.duration>LIMITS.maxAudioSeconds)throw new Error('Nagranie przekracza 210 s. Przytnij je zewnętrznie lub nagraj krótszy fragment.');
-  loopBuffer=buffer;loopSavedGuideStart=fromCapture&&Number.isFinite(config.guideStart)?config.guideStart:null;loopWavePeaks=loopWaveform(buffer);$('loopResult').hidden=false;
+  loopRawTake=null;loopFilteredTake=null;$('loopNoiseResult').hidden=true;$('loopNoiseStatus').textContent='';
+  loopBuffer=buffer;
+  if(fromCapture&&config.noiseReduction){
+   loopStatus('Ograniczam stały szum lokalnie. Oryginał pozostaje bez zmian…');
+   let filtered=null;
+   try{filtered=await reduceLoopNoiseBuffer(audioContext,buffer,config.noiseProfile,token)}catch(_){}
+   if(token!==loopAnalysisToken)return;
+   if(filtered){loopRawTake=buffer;loopFilteredTake=filtered;loopBuffer=filtered;$('loopNoiseResult').hidden=false;$('loopNoiseMode').value='filtered';$('loopNoiseStatus').textContent='Redukcja gotowa. Oryginał zachowany w pamięci. Zmień wersję, aby porównać i zapisać wybrany WAV.'}
+   else $('loopNoiseStatus').textContent='Nie zastosowano filtra (brak profilu szumu lub limit pamięci). Zachowano oryginał. Spróbuj z krótszym nagraniem i ciszą podczas odliczania.';
+  }
+  loopSavedGuideStart=fromCapture&&Number.isFinite(config.guideStart)?config.guideStart:null;loopWavePeaks=loopWaveform(loopBuffer);$('loopResult').hidden=false;
   $('loopName').value=metadata?.name||cleanTitle(fromCapture?'':String(source.name||'').replace(/\.[^.]+$/,''),'Moja pętla');
   if(readyLoop||metadata){
    if(metadata){$('loopBars').value=String(metadata.bars);$('loopMeter').value=String(metadata.meter);$('loopBpm').value=String(metadata.bpm);loopPlanText()}
@@ -1844,7 +1929,8 @@ async function runLoopAnalysis(config=loopConfig(),fromCapture=false,existingTok
  await new Promise(resolve=>setTimeout(resolve,30));
  try{
   if(token!==loopAnalysisToken)return;
-  const r=await analyzeLoopAsync(loopBuffer,config,token);if(token!==loopAnalysisToken)return;
+  // Detect repetitions and boundaries on the raw take, independent of A/B playback.
+  const r=await analyzeLoopAsync(loopRawTake||loopBuffer,config,token);if(token!==loopAnalysisToken)return;
   $('loopConfidence').textContent=r.high?'Wykryto powtórzenie — podwyższona pewność':r.matched?'Prawdopodobna pętla — sprawdź granice':'Niepewne rozpoznanie — ustaw granice';
   $('loopAnalysis').textContent=r.reason+(Number.isFinite(r.score)?' Wskaźnik podobieństwa: '+Math.round(r.score*100)+'%.':'')+' Długość ok. '+r.period.toFixed(2)+' s, szacowane tempo '+r.estimatedBpm.toFixed(1)+' BPM.'+(config.guided?' Punkt odniesienia: '+config.bpm+' BPM. Zachowano rzeczywiste tempo nagrania.':'');
   applyLoopBounds(r.start,r.end);loopRecordState='idle';updateLoopButtons();
@@ -1904,8 +1990,15 @@ async function saveLoopWav(share = false) {
     loopStatus(result==='cancelled'?'Anulowano zapis.':result==='shared'?'Przekazano '+name+' do udostępnienia.':'Przygotowano '+name+' — zapisz w Plikach, np. na iCloud Drive.');
   } catch(err) { loopStatus('Nie można zapisać WAV: '+(err.message||'błąd')+'. Spróbuj w przeglądarce.'); }
 }
+function selectLoopNoiseVersion(){
+ if(loopRecordState!=='idle'||!loopRawTake||!loopFilteredTake)return;
+ stopLoopPlayback();loopBuffer=$('loopNoiseMode').value==='original'?loopRawTake:loopFilteredTake;
+ loopWavePeaks=loopWaveform(loopBuffer);loopWaveRenderedPeaks=null;applyLoopBounds(loopBounds.start,loopBounds.end);
+ $('loopNoiseStatus').textContent=($('loopNoiseMode').value==='original'?'Oryginał':'Wersja po redukcji')+' — odsłuch i zapis zachowają ten sam wybrany zakres.';
+}
 function initLooper(){
  loopPlanText();updateLoopButtons();
+ $('loopNoiseMode').onchange=selectLoopNoiseVersion;
  for(const id of ['loopBars','loopMeter','loopBpm','loopRepeats','loopDelay'])$(id).onchange=loopPlanText;
  $('loopUseMetronome').onclick=()=>{$('loopBpm').value=typeof rhythmTempo==='function'?rhythmTempo():80;loopPlanText()};
  $('loopDevices').onclick=()=>refreshLoopDevices(true);$('loopRecord').onclick=beginLoopCapture;$('loopRecordStop').onclick=()=>finishLoopCapture();
@@ -1919,7 +2012,7 @@ function initLooper(){
  bindLoopBoundaryControls();
  for(const b of document.querySelectorAll('[data-loop-nudge]'))b.onclick=()=>{let [edge,n]=b.dataset.loopNudge.split(':');applyLoopBounds(loopBounds.start+(edge==='start'?+n:0),loopBounds.end+(edge==='end'?+n:0),edge)};
  $('loopPlay').onclick=playLoop;$('loopPlayStop').onclick=()=>{stopLoopPlayback();loopStatus('Pętla zatrzymana.');};$('loopSave').onclick=()=>saveLoopWav(false);$('loopShare').onclick=()=>saveLoopWav(true);$('loopClear').onclick=clearLoopAudio;
- function clearLoopAudio(){if(!['idle','analyzing'].includes(loopRecordState))return;stopLoopPlayback();cancelLoopAnalysis();loopCaptureToken++;stopCaptureNodes();loopRecorder=null;loopChunks=[];loopRecordState='idle';loopBuffer=null;loopSavedGuideStart=null;loopWavePeaks=null;loopWaveRenderedPeaks=null;$('loopName').value='';$('loopResult').hidden=true;loopStatus('Usunięto bieżące nagranie z pamięci aplikacji.');updateLoopButtons()};
+ function clearLoopAudio(){if(!['idle','analyzing'].includes(loopRecordState))return;stopLoopPlayback();cancelLoopAnalysis();loopCaptureToken++;stopCaptureNodes();loopRecorder=null;loopChunks=[];loopRecordState='idle';loopBuffer=null;loopRawTake=null;loopFilteredTake=null;$('loopNoiseResult').hidden=true;$('loopNoiseStatus').textContent='';loopSavedGuideStart=null;loopWavePeaks=null;loopWaveRenderedPeaks=null;$('loopName').value='';$('loopResult').hidden=true;loopStatus('Usunięto bieżące nagranie z pamięci aplikacji.');updateLoopButtons()};
  $('loopVolume').oninput=()=>{const percent=selectedLoopPercent();$('loopVolumeValue').textContent=loopVolumeText(percent,loopPlaybackPeak);if(loopGain&&audioContext&&loopPlaybackPeak!==null)loopGain.gain.setTargetAtTime(safeLoopGain(percent,loopPlaybackPeak),audioContext.currentTime,.025)};
  $('loopSmooth').onchange=()=>{if(loopSource){stopLoopPlayback();loopStatus('Wygładzanie zmienione. Uruchom pętlę ponownie.')}};
 }
@@ -2214,23 +2307,27 @@ function tunerPreset() {return Object.hasOwn(TUNER_PRESETS,$('tunerPreset').valu
 /* YIN-style cumulative mean-normalized difference; fixed overlap and local
    interpolation. Average adjacent samples before decimation for mobile CPU.
    The detector receives samples only; no audio is generated or transmitted. */
-function detectTunerPitch(samples, sampleRate) {
+function detectTunerPitch(samples, sampleRate, minimumRms=.00035) {
  if(!samples||!Number.isFinite(sampleRate)||sampleRate<8000||samples.length<1024)return null;
  const stride=Math.max(1,Math.floor(sampleRate/12000)),rate=sampleRate/stride,n=Math.floor(samples.length/stride),x=new Float32Array(n);
  let mean=0;
  for(let i=0;i<n;i++){let sum=0;for(let j=0;j<stride;j++)sum+=samples[i*stride+j];x[i]=sum/stride;mean+=x[i];}
  mean/=n;let energy=0;for(let i=0;i<n;i++){x[i]-=mean;energy+=x[i]*x[i];}
- const rms=Math.sqrt(energy/n);if(!Number.isFinite(rms)||rms<.0025)return null;
+ const rms=Math.sqrt(energy/n);if(!Number.isFinite(rms)||rms<minimumRms)return null;
  const minLag=Math.max(2,Math.floor(rate/550)),maxLag=Math.min(Math.floor(rate/45),Math.floor(n/3));
  if(maxLag<minLag+2)return null;
  const span=n-maxLag-1,d=new Float64Array(maxLag+2);let cumulative=0;d[0]=1;
  for(let lag=1;lag<=maxLag+1;lag++){
-  let sum=0;for(let i=0;i<span;i++){const diff=x[i]-x[i+lag];sum+=diff*diff;}
+  let xy=0,xx=0,yy=0;for(let i=0;i<span;i++){const a=x[i],b=x[i+lag];xy+=a*b;xx+=a*a;yy+=b*b;}
+  const sum=xx>0&&yy>0?Math.max(0,1-xy/Math.sqrt(xx*yy)):1;
   cumulative+=sum;d[lag]=cumulative>0?sum*lag/cumulative:1;
  }
  let lag=0;
- for(let i=minLag;i<=maxLag;i++){if(d[i]<.16){while(i<maxLag&&d[i+1]<d[i])i++;lag=i;break;}}
- if(!lag||d[lag]>.16)return null;
+ for(let i=minLag;i<=maxLag;i++){if(d[i]<.23){while(i<maxLag&&d[i+1]<d[i])i++;lag=i;break;}}
+ if(!lag||d[lag]>.23)return null;
+ // A dominant overtone can produce a false early period. Accept a multiple
+ // only if its independently measured periodicity is substantially stronger.
+ const first=lag;for(let multiple=2;multiple<=3;multiple++){const centered=first*multiple;if(centered>maxLag+2)break;const start=Math.max(minLag,Math.round(centered*.96)),end=Math.min(maxLag,Math.round(centered*1.04));let candidate=start;for(let j=start+1;j<=end;j++)if(d[j]<d[candidate])candidate=j;if(d[candidate]<d[lag]*.55&&d[lag]-d[candidate]>.025)lag=candidate;}
  const a=d[lag-1],b=d[lag],c=d[lag+1],den=a-2*b+c;
  const shift=den>0?Math.max(-.5,Math.min(.5,.5*(a-c)/den)):0;
  const frequency=rate/(lag+shift);
@@ -2250,7 +2347,7 @@ function tunerTarget(frequency, preset, manual, a4) {
  return {idx,midi,detected:Math.round(approx),cents:tunerCents(frequency,target),target};
 }
 
-let tunerState='idle',tunerToken=0,tunerStream=null,tunerSource=null,tunerAnalyser=null,tunerSilentGain=null,tunerTimer=null,tunerBuffer=null,tunerHistory=[],tunerManual=-1,tunerLastString=-1,tunerLastFrequency=null;
+let tunerState='idle',tunerToken=0,tunerStream=null,tunerSource=null,tunerAnalyser=null,tunerSilentGain=null,tunerTimer=null,tunerBuffer=null,tunerHistory=[],tunerNoiseFloor=.00015,tunerLastValid=0,tunerHeld=false,tunerPending=[],tunerManual=-1,tunerLastString=-1,tunerLastFrequency=null;
 function tunerStatus(message) { $('tunerStatus').textContent=message; }
 function updateTunerButtons() {
  $('tunerStart').disabled=tunerState!=='idle';
@@ -2274,13 +2371,13 @@ function markTunerString(idx) {
  tunerLastString=idx;
 }
 function resetTunerReading(message='Zagraj jedną pustą strunę.') {
- tunerHistory=[];tunerLastFrequency=null;markTunerString(-1);
+ tunerHistory=[];tunerPending=[];tunerLastValid=0;tunerHeld=false;tunerLastFrequency=null;markTunerString(-1);
  $('tunerNote').textContent='–';$('tunerHz').textContent='– Hz';$('tunerTarget').textContent='Cel: –';$('tunerCents').textContent='– ct';
  $('tunerDirection').textContent=message;$('tunerNeedle').hidden=true;$('tunerGauge').setAttribute('data-state','waiting');
 }
 function displayTunerReading(frequency) {
  const preset=tunerPreset(),a4=tunerA4(),reading=tunerTarget(frequency,preset,tunerManual,a4);
- tunerLastFrequency=frequency;
+ tunerLastFrequency=frequency;tunerHeld=false;
  $('tunerNote').textContent=tunerName(reading.detected);
  $('tunerHz').textContent=frequency.toFixed(1)+' Hz';
  $('tunerTarget').textContent=(reading.idx>=0?'Struna '+(6-reading.idx)+' · ':'Cel: ')+tunerName(reading.midi)+' · '+reading.target.toFixed(1)+' Hz';
@@ -2299,30 +2396,51 @@ function displayTunerReading(frequency) {
 // Meter is intentionally independent of pitch recognition: hearing a signal
 // without a stable pitch is not a permission problem.
 function showTunerSignal(rms, message) {
- $('tunerSignal').value=Math.min(100,Math.sqrt(Math.max(0,rms))*200);
+ $('tunerSignal').value=Math.max(0,Math.min(100,(20*Math.log10(Math.max(1e-8,rms))+75)*100/75));
  const label=$('tunerSignalText');if(label.textContent!==message)label.textContent=message;
+}
+// Independent noise estimate from unpitched, quiet input only. Never amplify or
+// send microphone audio; pitch correlation is amplitude-normalized.
+function tunerMinimumRms(){const sensitivity=$('tunerSensitivity').value;const factor=sensitivity==='high'?1.4:sensitivity==='low'?4:2.1;const min=sensitivity==='high'?.00018:sensitivity==='low'?.0012:.00035;return Math.max(min,Math.min(.018,tunerNoiseFloor*factor));}
+function holdTunerReading(now,message){
+ if(tunerLastFrequency!==null&&now-tunerLastValid<1800){tunerHeld=true;$('tunerGauge').setAttribute('data-state','held');$('tunerDirection').textContent='Ostatni pomiar · '+message+' · zagraj ponownie';return;}
+ resetTunerReading(message);
+}
+function updateTunerReading(pitch,now){
+ if(!pitch){tunerPending=[];holdTunerReading(now,'Brak pewnego dźwięku');return;}
+ const previous=tunerLastFrequency;
+ if(previous!==null&&Math.abs(tunerCents(pitch.frequency,previous))<65){
+  tunerPending=[];tunerHistory.push(pitch.frequency);if(tunerHistory.length>5)tunerHistory.shift();
+  const median=[...tunerHistory].sort((a,b)=>a-b)[Math.floor(tunerHistory.length/2)];
+  // Stabilize tiny variation but follow substantial intentional corrections.
+  const cents=tunerCents(median,previous);const f=Math.abs(cents)<1.2?previous:previous*Math.pow(2,cents*(Math.abs(cents)>12?.78:.42)/1200);
+  tunerLastValid=now;displayTunerReading(f);return;
+ }
+ const last=tunerPending[tunerPending.length-1];if(last&&Math.abs(tunerCents(pitch.frequency,last))>42)tunerPending=[];
+ tunerPending.push(pitch.frequency);
+ // Establish note after two consistent frames; require three to switch strings
+ // so a transient overtone or short noise cannot replace the last note.
+ if(tunerPending.length>=(previous===null?2:3)){tunerHistory=tunerPending.slice();tunerPending=[];tunerLastValid=now;displayTunerReading([...tunerHistory].sort((a,b)=>a-b)[Math.floor(tunerHistory.length/2)]);return;}
+ if(previous!==null){holdTunerReading(now,'Rozpoznaję nową strunę');}else $('tunerDirection').textContent='Ustalam stabilną wysokość…';
 }
 function measureTuner() {
  if(tunerState!=='running'||!tunerAnalyser)return;
  if(documentHidden()||!audioContext||audioContext.state==='closed'){stopTuner('Tuner zatrzymany.');return;}
  if(audioContext.state!=='running'){showTunerSignal(0,'System wstrzymał analizę dźwięku.');stopTuner('Mikrofon może być dostępny, ale system wstrzymał analizę. Uruchom tuner ponownie.');return;}
  if(!tunerStream?.getAudioTracks().some(track=>track.readyState==='live')){stopTuner('Mikrofon został odłączony.');return;}
- if(tunerStream.getAudioTracks().every(track=>track.muted)){showTunerSignal(0,'Mikrofon chwilowo wyciszony przez system.');resetTunerReading('Poczekaj na sygnał mikrofonu.');return;}
+ const now=Date.now();
+ if(tunerStream.getAudioTracks().every(track=>track.muted)){showTunerSignal(0,'Mikrofon chwilowo wyciszony przez system.');updateTunerReading(null,now);return;}
  let pitch;
  try{
   if(tunerAnalyser.getFloatTimeDomainData)tunerAnalyser.getFloatTimeDomainData(tunerBuffer);
   else {const bytes=new Uint8Array(tunerBuffer.length);tunerAnalyser.getByteTimeDomainData(bytes);for(let i=0;i<bytes.length;i++)tunerBuffer[i]=(bytes[i]-128)/128;}
-  let sum=0;for(const sample of tunerBuffer)sum+=sample*sample;
-  const rms=Math.sqrt(sum/tunerBuffer.length);
-  pitch=detectTunerPitch(tunerBuffer,audioContext.sampleRate);
-  showTunerSignal(rms,pitch?'Sygnał i wysokość dźwięku wykryte.':rms<.0025?'Mikrofon aktywny · brak wyraźnego sygnału.':'Sygnał dochodzi · zagraj pojedynczą strunę.');
+  let sum=0,mean=0;for(const sample of tunerBuffer){sum+=sample*sample;mean+=sample;}mean/=tunerBuffer.length;
+  const rms=Math.sqrt(Math.max(0,sum/tunerBuffer.length-mean*mean));const minimum=tunerMinimumRms();
+  pitch=detectTunerPitch(tunerBuffer,audioContext.sampleRate,minimum);
+  if(!pitch&&rms<.018){const speed=rms<tunerNoiseFloor?.18:.025;tunerNoiseFloor+=speed*(rms-tunerNoiseFloor);tunerNoiseFloor=Math.max(.00005,tunerNoiseFloor);}
+  showTunerSignal(rms,pitch?'Sygnał i wysokość dźwięku wykryte.':rms<minimum?'Mikrofon aktywny · brak wyraźnego sygnału.':'Sygnał dochodzi · szum lub kilka dźwięków. Zagraj pojedynczą strunę.');
  }catch(_){stopTuner('Utracono wejście audio. Uruchom tuner ponownie.');return;}
- if(!pitch){resetTunerReading('Zagraj pojedynczą strunę w ciszy.');return;}
- const last=tunerHistory[tunerHistory.length-1];
- if(last&&Math.abs(tunerCents(pitch.frequency,last))>50)tunerHistory=[];
- tunerHistory.push(pitch.frequency);if(tunerHistory.length>3)tunerHistory.shift();
- if(tunerHistory.length<3){tunerLastFrequency=null;markTunerString(-1);$('tunerNote').textContent='–';$('tunerHz').textContent='– Hz';$('tunerTarget').textContent='Cel: –';$('tunerCents').textContent='– ct';$('tunerDirection').textContent='Ustalam stabilną wysokość…';$('tunerNeedle').hidden=true;$('tunerGauge').setAttribute('data-state','waiting');return;}
- displayTunerReading([...tunerHistory].sort((a,b)=>a-b)[1]);
+ updateTunerReading(pitch,now);
 }
 function stopTuner(message='Tuner wyłączony. Mikrofon zwolniony.') {
  if(tunerState==='idle')return;
@@ -2364,7 +2482,7 @@ async function startTuner() {
    tunerSource.connect(tunerAnalyser);tunerAnalyser.connect(tunerSilentGain);tunerSilentGain.connect(audioContext.destination);
   }catch(_){stopTuner('Mikrofon dostępny, ale nie udało się podłączyć analizatora. Uruchom tuner ponownie.');return;}
   for(const track of stream.getTracks())if(typeof track.addEventListener==='function')track.addEventListener('ended',()=>{if(token===tunerToken)stopTuner('Mikrofon został odłączony.');},{once:true});
-  tunerState='running';updateTunerButtons();resetTunerReading();tunerStatus('Mikrofon aktywny · analiza lokalna. Graj po jednej strunie.');showTunerSignal(0,'Oczekiwanie na sygnał.');
+  tunerState='running';tunerNoiseFloor=.00015;updateTunerButtons();resetTunerReading();tunerStatus('Mikrofon aktywny · analiza lokalna. Graj po jednej strunie.');showTunerSignal(0,'Oczekiwanie na sygnał.');
   tunerTimer=setInterval(measureTuner,100);
  }catch(err){
   stopTracks(stream);if(token!==tunerToken)return;
@@ -2377,6 +2495,7 @@ function initTuner() {
  $('tunerPreset').onchange=()=>{tunerManual=-1;resetTunerReading();renderTunerStrings();};
  $('tunerA4').onchange=()=>{$('tunerA4').value=String(tunerA4());resetTunerReading();renderTunerStrings();};
  $('tunerAuto').onclick=()=>{tunerManual=-1;resetTunerReading();renderTunerStrings();};
+ $('tunerSensitivity').onchange=()=>{tunerNoiseFloor=.00015;resetTunerReading();};
  $('tunerStart').onclick=startTuner;$('tunerStop').onclick=()=>stopTuner();
  renderTunerStrings();resetTunerReading('Uruchom tuner i zagraj jedną strunę.');showTunerSignal(0,'Mikrofon wyłączony.');updateTunerButtons();
 }
@@ -2499,7 +2618,7 @@ function pauseApplication() {
 }
 
 function bindHarmonyControls() {
-  $('notation').onchange = () => { render(); renderTunerStrings(); renderFinderBoard(); if(tunerLastFrequency)displayTunerReading(tunerLastFrequency); };
+  $('notation').onchange = () => { render(); renderTunerStrings(); renderFinderBoard(); if(tunerLastFrequency&&!tunerHeld)displayTunerReading(tunerLastFrequency); };
   $('keyPicker').onchange = () => {
     const [index, quality] = $('keyPicker').value.split(':');
     selectKey(Number(index), quality);

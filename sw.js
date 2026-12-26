@@ -1,7 +1,7 @@
 /* Cache only this app's public static assets. Never store mic or user files. */
 const ROOT=new URL(self.registration.scope);
 const PREFIX='kq-static:'+ROOT.href+':';
-const CACHE=PREFIX+'v20-153220cd71b51e11';
+const CACHE=PREFIX+'v22-aad6a97f22e06587';
 const NAMES=['index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 const ASSETS=NAMES.map(name=>new URL(name,ROOT).href);
 const INDEX=ASSETS[0];
