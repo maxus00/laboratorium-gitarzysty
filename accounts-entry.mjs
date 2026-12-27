@@ -1,6 +1,6 @@
-import {accountsConfig} from './accounts-config.mjs?v=guitar-accounts-7821a888b5cb59c5';
-import {validateConfig} from './accounts-client.mjs?v=guitar-accounts-7821a888b5cb59c5';
-import {mountAccountPanel} from './accounts-panel.mjs?v=guitar-accounts-7821a888b5cb59c5';
+import {accountsConfig} from './accounts-config.mjs?v=guitar-accounts-e73d1b173ce3474c';
+import {validateConfig} from './accounts-client.mjs?v=guitar-accounts-e73d1b173ce3474c';
+import {mountAccountPanel} from './accounts-panel.mjs?v=guitar-accounts-e73d1b173ce3474c';
 const root=document.getElementById('guitarSharedAccountRoot');
 // An OAuth return is intentionally separate from tutorial onboarding.
 if(accountsConfig.enabled&&/[?&](?:code|error)=/.test(location.search)){
@@ -9,7 +9,7 @@ if(accountsConfig.enabled&&/[?&](?:code|error)=/.test(location.search)){
 async function loadSDK(){
  if(!accountsConfig.enabled)return undefined;
  validateConfig(accountsConfig); // reject unsafe/service keys before loading SDK
- const src=new URL('./vendor/supabase-2.121.0.js?v=guitar-accounts-7821a888b5cb59c5',import.meta.url);
+ const src=new URL('./vendor/supabase-2.121.0.js?v=guitar-accounts-e73d1b173ce3474c',import.meta.url);
  if(src.origin!==location.origin)throw Error('Moduł logowania musi pochodzić z tej aplikacji.');
  const script=document.createElement('script');script.src=src.href;
  script.integrity='sha256-TsO36HseQcOxHmL/OloGa7jzXMGKnwbql+A+1YlSt4I=';

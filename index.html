@@ -379,6 +379,8 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
 
 #guitarAccountMenu>summary::before,#guitarAccountsPanel>summary::before,#guitarAccountMenu .hobby-account-panel details>summary::before{content:"▸";margin-inline-end:.4rem;color:var(--gold)}#guitarAccountMenu[open]>summary::before,#guitarAccountsPanel[open]>summary::before,#guitarAccountMenu .hobby-account-panel details[open]>summary::before{content:"▾"}#guitarAccountMenu .hobby-account-panel,#guitarAccountMenu .hobby-account-panel div{min-width:0}#guitarAccountMenu .hobby-account-panel button{white-space:normal;overflow-wrap:anywhere;max-width:100%}#guitarAccountMenu .hobby-account-panel input[type=text]{min-width:0;box-sizing:border-box}
 
+.guitar-account-list{list-style:none;padding:0;display:grid;gap:12px}.guitar-instrument-card{background:#15263a;border:1px solid var(--line);border-radius:11px;padding:12px;font-weight:600;min-width:0}.guitar-instrument-card p{font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere;padding-block:4px}.guitar-instrument-card details,.guitar-form-group{background:#172a40;border:1px solid var(--line);border-radius:9px;padding:8px;margin-block:8px;min-width:0}.guitar-instrument-card p a{color:var(--gold);overflow-wrap:anywhere}.guitar-instrument-card .row{margin-top:8px}.guitar-account-body select{max-width:100%;min-height:44px;font-size:16px}.guitar-account-body .saved-panel{overflow-wrap:anywhere}.guitar-account-body .row button{white-space:normal;overflow-wrap:anywhere}.guitar-form-group>summary,.guitar-instrument-details>summary{cursor:pointer}.guitar-account-body [hidden]{display:none!important}
+
 .hobby-account-panel { display:grid; gap:.75rem; border:1px solid currentColor; border-radius:.9rem; padding:1rem; margin-block:1rem; }
 .hobby-account-panel h2,.hobby-account-panel h3,.hobby-account-panel p { margin:.3rem 0; }
 .hobby-account-panel button { display:block; min-height:44px; margin:.4rem 0; padding:.55rem .8rem; cursor:pointer; }
@@ -413,27 +415,72 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
 <details class="manual-panel" id="guitarAccountMenu"><summary>Moje konto <span class="manual-version">Opcjonalne</span></summary>
 <div class="manual-body" id="guitarSharedAccountRoot" role="region" aria-label="Wspólne konto"><p class="subtext">Gość — ćwiczenia działają. Przygotowuję moduł kont.</p></div></details>
 <details class="manual-panel" id="guitarAccountsPanel">
- <summary>Moje instrumenty <span class="manual-version">Prywatnie</span></summary>
+ <summary>Moje instrumenty · kartoteka gitar <span class="manual-version">Prywatnie</span></summary>
  <div class="manual-body guitar-account-body">
  <p id="guitarAccountStatus" role="status">Gość — logowanie nie zostało jeszcze skonfigurowane.</p>
  <div class="row"><button id="guitarAccountLogin" type="button" disabled hidden>Zaloguj / utwórz konto</button><button id="guitarAccountLogout" type="button" hidden>Wyloguj</button><button type="button" id="guitarRestoreGuest" hidden>Przywróć ustawienia gościa po ćwiczeniu</button><button type="button" id="guitarRecoveryExport" hidden>Zapisz kopię odzyskiwania tego konta</button></div>
- <p class="subtext">Dodaj instrument do prywatnej kartoteki. Szkic pozostaje w otwartej karcie — przed zamknięciem zapisz kopię.</p>
- <details class="manual-topic"><summary>Dodaj instrument</summary>
-  <div class="guitar-account-grid">
-   <label>Producent <input id="guitarAccountMaker" type="text" autocomplete="off" maxlength="250"></label>
-   <label>Model <input id="guitarAccountModel" type="text" autocomplete="off" maxlength="250"></label>
-   <label>Rodzaj <input id="guitarAccountType" type="text" autocomplete="off" maxlength="250" placeholder="np. elektroakustyczna"></label>
-   <label>Strój <input id="guitarAccountTuning" type="text" autocomplete="off" maxlength="250"></label>
-   <label class="guitar-account-wide">Specyfikacja ogólna <textarea id="guitarAccountSpec" maxlength="1000" rows="3"></textarea></label>
-  </div>
-  <p class="subtext">Domyślnie: tylko ja. Udostępnianie wybranych pól znajdziesz w sekcji Moje konto.</p>
-  <button type="button" id="guitarAccountAdd">Dodaj do szkicu</button>
+ <p class="subtext">Prywatna kartoteka instrumentów domowych. Wybierz właściciela, aby przeglądać jego instrumenty. Szkic pozostaje w otwartej karcie — przed zamknięciem zapisz kopię JSON.</p>
+ <label for="guitarOwnerFilter">Filtr właściciela</label><select id="guitarOwnerFilter" aria-label="Filtr właściciela"><option value="">Wszyscy</option></select>
+ <details class="manual-topic" id="guitarAccountForm"><summary id="guitarAccountFormHeading">Dodaj instrument</summary>
+ <p class="subtext">Wystarczy producent, model lub rodzaj. Resztę możesz uzupełnić później.</p>
+<div class="guitar-account-grid">
+<label>Producent <input id="guitarAccountMaker" type="text" autocomplete="off" maxlength="250"></label>
+<label>Model <input id="guitarAccountModel" type="text" autocomplete="off" maxlength="250"></label>
+<label>Rodzaj <input id="guitarAccountType" type="text" autocomplete="off" maxlength="250" list="guitarInstrumentTypes" placeholder="np. elektroakustyczna"></label>
+<label>Właściciel (domowy) <input id="guitarAccountOwner" type="text" autocomplete="off" maxlength="250" placeholder="np. Ty / domownik"></label>
+</div><datalist id="guitarInstrumentTypes"><option value="Elektryczna"><option value="Akustyczna"><option value="Elektroakustyczna"><option value="Klasyczna"><option value="Gitara basowa"><option value="Półakustyczna"><option value="Inna"></datalist>
+<details class="guitar-form-group"><summary>Identyfikacja i źródła</summary><p class="subtext">Wersja katalogowa nie musi oznaczać rocznika Twojego egzemplarza. Wpisz źródło i zaznacz niepewność. Link otworzy się tylko po kliknięciu.</p><div class="guitar-account-grid">
+<label>Wariant / edycja <input id="guitarAccountVariant" type="text" autocomplete="off" maxlength="250"></label>
+<label>Rocznik instrumentu (lub nieznany) <input id="guitarAccountYear" type="text" autocomplete="off" maxlength="250"></label>
+<label>Rok / wersja katalogu <input id="guitarAccountCatalogueYear" type="text" autocomplete="off" maxlength="250"></label>
+<label>Adres katalogu producenta (HTTPS) <input id="guitarAccountCatalogueUrl" type="text" autocomplete="off" maxlength="1000" placeholder="https://…" inputmode="url"></label>
+<label class="guitar-account-wide">Źródło i pewność identyfikacji <textarea id="guitarAccountSource" maxlength="1000" rows="3"></textarea></label>
+</div></details><details class="guitar-form-group"><summary>Budowa</summary><p class="subtext">Dane producenta lub pomiar — rozbieżności opisz niżej w faktycznym stanie.</p><div class="guitar-account-grid">
+<label>Korpus / materiał <input id="guitarAccountBody" type="text" autocomplete="off" maxlength="250"></label>
+<label>Gryf <input id="guitarAccountNeck" type="text" autocomplete="off" maxlength="250"></label>
+<label>Podstrunnica <input id="guitarAccountFretboard" type="text" autocomplete="off" maxlength="250"></label>
+<label>Menzura (np. mm / cale) <input id="guitarAccountScaleLength" type="text" autocomplete="off" maxlength="250"></label>
+<label>Szerokość siodełka (mm) <input id="guitarAccountNutWidth" type="text" autocomplete="off" maxlength="250"></label>
+<label>Progi (liczba, typ) <input id="guitarAccountFrets" type="text" autocomplete="off" maxlength="250"></label>
+<label>Wykończenie / kolor <input id="guitarAccountFinish" type="text" autocomplete="off" maxlength="250"></label>
+</div><div id="guitarAcousticFields"><div class="guitar-account-grid">
+<label>Płyta wierzchnia <input id="guitarAccountTop" type="text" autocomplete="off" maxlength="250"></label>
+<label>Tył <input id="guitarAccountBack" type="text" autocomplete="off" maxlength="250"></label>
+<label>Boki <input id="guitarAccountSides" type="text" autocomplete="off" maxlength="250"></label>
+<label>Ożebrowanie <input id="guitarAccountBracing" type="text" autocomplete="off" maxlength="250"></label>
+</div></div></details><details class="guitar-form-group"><summary>Osprzęt i elektronika</summary><div class="guitar-account-grid">
+<label>Mostek <input id="guitarAccountBridge" type="text" autocomplete="off" maxlength="250"></label>
+<label>Klucze <input id="guitarAccountTuners" type="text" autocomplete="off" maxlength="250"></label>
+<label>Przetworniki <input id="guitarAccountPickups" type="text" autocomplete="off" maxlength="250"></label>
+<label>Elektronika <input id="guitarAccountElectronics" type="text" autocomplete="off" maxlength="250"></label>
+</div></details><details class="guitar-form-group"><summary>Struny i ustawienia</summary><div class="guitar-account-grid">
+<label>Struny (faktyczne) <input id="guitarAccountStrings" type="text" autocomplete="off" maxlength="250"></label>
+<label>Strój <input id="guitarAccountTuning" type="text" autocomplete="off" maxlength="250"></label>
+<label class="guitar-account-wide">Ustawienia / regulacja <textarea id="guitarAccountSetup" maxlength="1000" rows="3"></textarea></label>
+</div></details><details class="guitar-form-group"><summary>Specyfikacja i aktualny stan</summary><div class="guitar-account-grid">
+<label class="guitar-account-wide">Specyfikacja ogólna <textarea id="guitarAccountSpec" maxlength="1000" rows="3"></textarea></label>
+<label class="guitar-account-wide">Faktyczny stan / odchylenia od katalogu <textarea id="guitarAccountActualSpec" maxlength="1000" rows="3"></textarea></label>
+</div></details><details class="guitar-form-group"><summary>Serwis i zmiany</summary><div class="guitar-account-grid">
+<label class="guitar-account-wide">Historia serwisu (data i opis) <textarea id="guitarAccountServiceHistory" maxlength="1000" rows="3"></textarea></label>
+<label class="guitar-account-wide">Historia zmian (data i opis) <textarea id="guitarAccountChangeHistory" maxlength="1000" rows="3"></textarea></label>
+</div></details><details class="guitar-form-group"><summary>Dane prywatne</summary><p class="subtext">Numer seryjny, zakup, właściciel i notatki nie są przeznaczone do publicznego udostępniania.</p><div class="guitar-account-grid">
+<label>Numer seryjny <input id="guitarAccountSerial" type="text" autocomplete="off" maxlength="250"></label>
+<label>Zakup (data, sprzedawca, dokument) <input id="guitarAccountPurchase" type="text" autocomplete="off" maxlength="250"></label>
+<label>Cena / waluta <input id="guitarAccountPrice" type="text" autocomplete="off" maxlength="250"></label>
+<label class="guitar-account-wide">Notatki prywatne <textarea id="guitarAccountNotes" maxlength="1000" rows="3"></textarea></label>
+</div></details>
+ <div class="row"><button type="button" id="guitarAccountAdd">Dodaj do szkicu</button><button type="button" id="guitarAccountCancelEdit">Anuluj formularz</button></div>
  </details>
  <p id="guitarAccountInventoryStatus" role="status">Brak instrumentów w bieżącym szkicu.</p><ul id="guitarAccountList" class="guitar-account-list"></ul>
+ <div id="guitarDeletePanel" class="saved-panel" hidden>
+ <p role="status" id="guitarDeleteTarget"></p><button id="guitarDeleteBackup" type="button">Zapisz kopię przed usunięciem</button>
+ <label class="rhythm-click"><input type="checkbox" id="guitarDeleteBackupConfirmed" disabled> Mam zapisaną kopię w Plikach</label>
+ <div class="row"><button type="button" id="guitarDeleteApply" disabled>Potwierdź usunięcie pozycji</button><button type="button" id="guitarDeleteCancel">Anuluj</button></div>
+ </div>
+ <button id="guitarAccountExport" type="button">Zapisz kopię JSON kartoteki i ustawień</button>
  <details class="manual-topic"><summary>Kopie i import ustawień lokalnych</summary>
- <p class="subtext">Kopie zawierają kartotekę i ustawienia. Nagrania WAV zapisuj osobno. Dane nie są przesyłane automatycznie.</p>
- <button id="guitarAccountExport" type="button">Zapisz kopię ustawień i kartoteki</button>
- <label class="loop-file" for="guitarAccountImport">Wczytaj kopię ustawień i kartoteki <input id="guitarAccountImport" type="file" accept=".json,application/json"></label>
+ <p class="subtext">Kopie pełne zawierają kartotekę i ustawienia. Możesz również wczytać listę instrumentów i połączyć ją bez zmieniania ustawień. Nagrania WAV zapisuj osobno. Dane nie są przesyłane automatycznie.</p>
+ <label class="loop-file" for="guitarAccountImport">Wczytaj kopię lub listę instrumentów (JSON) <input id="guitarAccountImport" type="file" accept=".json,application/json"></label>
  <div id="guitarAccountImportPanel" class="saved-panel" hidden>
   <label for="guitarAccountImportMode">Sposób wczytania</label><select id="guitarAccountImportMode"><option value="merge">Połącz (nie nadpisuj konfliktów)</option><option value="replace">Zastąp ustawienia i kartotekę bieżącego szkicu</option></select>
   <p role="status" id="guitarAccountImportSummary"></p>
@@ -446,9 +493,9 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
  </div>
 </details>
 <details class="manual-panel" id="manual">
- <summary><span class="manual-icon" aria-hidden="true">?</span> Instrukcja i udostępnianie <span class="manual-version">v25 · prostsze konto · WWW</span></summary>
+ <summary><span class="manual-icon" aria-hidden="true">?</span> Instrukcja i udostępnianie <span class="manual-version">v26 · kartoteka gitar · WWW</span></summary>
  <div class="manual-body">
-  <h2>Jak korzystać z aplikacji</h2><p>Tryb gościa zachowuje wszystkie podstawowe narzędzia. Kartoteka instrumentów i osobiste ustawienia mogą być zapisane ręcznie w kopii JSON; nie zawiera ona nagrań, uprawnień, wejścia audio ani prywatnych dokumentów. WAV zapisuj osobno. W sekcji Moje konto wybierz zapis, pobranie lub udostępnianie. Kopie, import i dodatkowe ustawienia są dostępne po rozwinięciu opcji zaawansowanych. Zapis na koncie wymaga rzeczywistej zweryfikowanej sesji, wybrania zakresu, podglądu i kopii. Czułość tunera, opcja redukcji szumu oraz stan samouczka pozostają ustawieniami tego urządzenia. Domyślna widoczność: tylko ja; wyłącznie jawnie wybrane pola techniczne po potwierdzeniu można udostępnić. Nie ma automatycznej migracji z tego urządzenia.</p><p>Samodzielny przewodnik do nauki teorii muzyki i ćwiczeń gitarowych. Wersja internetowa nie wymaga konta do ćwiczeń. Po przygotowaniu trybu offline można z niej korzystać bez internetu, o ile przeglądarka zachowała pliki. Mikrofon wymaga zezwolenia zgodnej przeglądarki.</p>
+  <h2>Jak korzystać z aplikacji</h2><p>Tryb gościa zachowuje wszystkie podstawowe narzędzia. Rozwiń Moje instrumenty, dodaj lub edytuj instrument, wybierz właściciela i uzupełnij źródła, budowę, osprzęt, ustawienia, serwis oraz dane prywatne. Kartoteka instrumentów i osobiste ustawienia mogą być zapisane ręcznie w kopii JSON; nie zawiera ona nagrań, uprawnień, wejścia audio ani prywatnych dokumentów. WAV zapisuj osobno. W sekcji Moje konto wybierz zapis, pobranie lub udostępnianie. Kopie, import i dodatkowe ustawienia są dostępne po rozwinięciu opcji zaawansowanych. Zapis na koncie wymaga rzeczywistej zweryfikowanej sesji, wybrania zakresu, podglądu i kopii. Czułość tunera, opcja redukcji szumu oraz stan samouczka pozostają ustawieniami tego urządzenia. Domyślna widoczność: tylko ja; wyłącznie jawnie wybrane pola techniczne po potwierdzeniu można udostępnić. Nie ma automatycznej migracji z tego urządzenia.</p><p>Samodzielny przewodnik do nauki teorii muzyki i ćwiczeń gitarowych. Wersja internetowa nie wymaga konta do ćwiczeń. Po przygotowaniu trybu offline można z niej korzystać bez internetu, o ile przeglądarka zachowała pliki. Mikrofon wymaga zezwolenia zgodnej przeglądarki.</p>
   <div class="row"><button id="tutorialOpen" type="button">▶ Film instruktażowy</button><span id="tutorialHelpStatus" role="status"></span></div>
   <p class="subtext">Krótki film z polskimi napisami pokazuje podstawowe funkcje. Otwiera się przy pierwszym uruchomieniu, można go pominąć i wrócić tutaj. Film pobierany jest dopiero po naciśnięciu odtwarzania; może wymagać internetu.</p>
   <div class="manual-sections">
@@ -2763,13 +2810,15 @@ function initTutorial(){
 const GUITAR_ACCOUNT_SCHEMA=1;
 const GUITAR_SETTINGS_ID='settings:preferences';
 const GUITAR_MAX_RECORDS=120,GUITAR_MAX_BYTES=256*1024;
-const GUITAR_INSTRUMENT_FIELDS=['maker','model','type','year','body','neck','fretboard','scaleLength','tuning','pickups','electronics','generalSpec','serial','purchase','price','notes'];
+const GUITAR_INSTRUMENT_FIELDS=['maker','model','type','year','body','neck','fretboard','scaleLength','tuning','pickups','electronics','generalSpec','serial','purchase','price','notes','owner','variant','catalogueYear','catalogueUrl','source','top','back','sides','bracing','nutWidth','frets','bridge','tuners','strings','setup','actualSpec','serviceHistory','changeHistory','finish'];
 const GUITAR_PART_FIELDS=['maker','model','type','position','partNumber','dimensions','notes','serial','price','purchase'];
 const GUITAR_PUBLIC_FIELDS={instrument:['maker','model','type','year','body','neck','fretboard','scaleLength','tuning','pickups','electronics','generalSpec'],instrument_part:['maker','model','type','position','partNumber','dimensions']};
 const GUITAR_SCOPE={mode:'guest',uid:null,epoch:0};
 let guitarAccountInventory=[],guitarGuestDraft=null,guitarDefaults=null;
 let guitarAuthorizer=null,guitarAuthGeneration=0,guitarPlan=null,guitarSwitchBackup=null,guitarSyncedFingerprint=null;
 let guitarOperation=0,guitarClearAccountDraftUI=()=>{},guitarCancelPendingImportUI=()=>{};
+let guitarEditingId=null,guitarEditingBase=null,guitarDeletionPlan=null;
+let guitarInventoryDraftDirty=()=>false;
 function guitarAccountScopeAllowsLegacyView(){return GUITAR_SCOPE.mode==='guest'&&!guitarDeferredGuest&&!guitarIsolationFailed}
 function guitarClone(v){return JSON.parse(JSON.stringify(v))}
 function guitarObject(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}
@@ -2803,11 +2852,22 @@ function guitarApplyPrefs(p){
  if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(p.soundVolume/100,audioContext.currentTime,.02);
  tunerManual=-1;resetTunerReading();renderTunerStrings();render();renderFinderBoard();renderRhythm();setRhythmControls();updateMetronomeLevel(p.metronomeVolume);$('loopVolumeValue').textContent=loopVolumeText(p.loopVolume);loopPlanText();updateLoopGuideSettings();restoreBackingPreset(p.backing);setWorkspaceMode(p.workspaceView,false);
 }
+const GUITAR_LONG_FIELDS=new Set(['notes','generalSpec','source','actualSpec','setup','serviceHistory','changeHistory']);
+const GUITAR_FIELD_LABELS=Object.freeze({maker:'Producent',model:'Model',type:'Rodzaj',owner:'Właściciel',variant:'Wariant',year:'Rocznik instrumentu',catalogueYear:'Rok / wersja katalogu',catalogueUrl:'Katalog producenta',source:'Źródło i pewność identyfikacji',body:'Korpus',top:'Płyta wierzchnia',back:'Tył',sides:'Boki',bracing:'Ożebrowanie',neck:'Gryf',fretboard:'Podstrunnica',scaleLength:'Menzura',nutWidth:'Szerokość siodełka',frets:'Progi',finish:'Wykończenie',bridge:'Mostek',tuners:'Klucze',pickups:'Przetworniki',electronics:'Elektronika',strings:'Struny',tuning:'Strój',setup:'Ustawienia / regulacja',generalSpec:'Specyfikacja ogólna',actualSpec:'Faktyczny stan / odchylenia od katalogu',serviceHistory:'Historia serwisu',changeHistory:'Historia zmian',serial:'Numer seryjny',purchase:'Zakup',price:'Cena',notes:'Notatki prywatne'});
+function guitarFieldId(name){return name==='generalSpec'?'guitarAccountSpec':'guitarAccount'+name[0].toUpperCase()+name.slice(1);}
+function guitarReadForm(){return Object.fromEntries(GUITAR_INSTRUMENT_FIELDS.map(name=>[name,$(guitarFieldId(name)).value]));}
+function guitarCatalogueUrl(text){
+ // Only explicit public HTTPS links. No javascript:, data:, credentials or local network.
+ if(!text)return '';
+ let u;try{u=new URL(text)}catch(_){throw Error('Podaj pełny adres HTTPS strony katalogowej producenta.');}
+ if(/\s|[\u202A-\u202E\u2066-\u2069]/u.test(text)||u.protocol!=='https:'||u.username||u.password||u.port||!u.hostname.includes('.')||u.hostname.endsWith('.local')||u.hostname.endsWith('.localhost')||/^\d+(?:\.\d+){3}$/.test(u.hostname)||text.includes('\\'))throw Error('Dozwolony jest zwykły publiczny adres HTTPS bez danych logowania.');
+ return text;
+}
 function guitarInstrumentRecord(r){
  if(!guitarKeys(r,['localId','kind','payload'])||Object.keys(r).length!==3||!guitarUUID(r.localId)||!['instrument','instrument_part'].includes(r.kind))throw Error('Nieprawidłowy rekord kartoteki.');
  const allowed=r.kind==='instrument'?GUITAR_INSTRUMENT_FIELDS:GUITAR_PART_FIELDS;
  if(!guitarKeys(r.payload,allowed))throw Error('Niedozwolone pole kartoteki.');
- const payload={};for(const name of allowed){if(Object.hasOwn(r.payload,name)){const val=guitarText(r.payload[name],['notes','generalSpec'].includes(name)?1000:250);if(val)payload[name]=val;}}
+ const payload={};for(const name of allowed){if(Object.hasOwn(r.payload,name)){const val=guitarText(r.payload[name],GUITAR_LONG_FIELDS.has(name)?1000:name==='catalogueUrl'?1000:250);if(val)payload[name]=name==='catalogueUrl'?guitarCatalogueUrl(val):val;}}
  if(!payload.maker&&!payload.model&&!payload.type)throw Error('Wpisz producenta, model lub rodzaj.');
  return {localId:r.localId.toLowerCase(),kind:r.kind,payload};
 }
@@ -2826,6 +2886,7 @@ function guitarScopeInfo(){return {mode:GUITAR_SCOPE.mode,userId:GUITAR_SCOPE.ui
 function guitarInvalidate(){guitarPlan=null;guitarSwitchBackup=null;guitarOperation++;}
 function guitarPreviewImport(raw,{mode='merge'}={}){
  if(guitarPrivateUiLocked||guitarDeferredGuest)throw Error('Poczekaj na zakończenie zmiany zakresu danych lub przywróć ustawienia gościa po ćwiczeniu.');
+ if(guitarInventoryDraftDirty())throw Error('Najpierw zapisz lub anuluj edycję instrumentu.');
  if(!['merge','replace'].includes(mode))throw Error('Wybierz sposób wczytania.');
  const input=guitarValidateSnapshot(raw),before=guitarGetLocalSnapshot(),existing=new Map(before.records.map(r=>[r.localId,r])),incoming=new Map(input.records.map(r=>[r.localId,r]));
  if(mode==='replace'&&!incoming.has(GUITAR_SETTINGS_ID))throw Error('Do zastąpienia potrzebna jest pełna kopia z ustawieniami.');
@@ -2859,7 +2920,7 @@ async function guitarSwitchScope({target,confirmed,backupId,backupConfirmed}={})
  }
  if(op!==guitarAuthGeneration||epoch!==GUITAR_SCOPE.epoch)throw Error('Stan sesji się zmienił. Spróbuj ponownie.');
  if(guitarMediaBusy())throw Error('Zatrzymaj aktywne ćwiczenia przed zmianą konta.');
- if(['guitarAccountMaker','guitarAccountModel','guitarAccountType','guitarAccountTuning','guitarAccountSpec'].some(id=>$(id)?.value?.trim()))throw Error('W formularzu instrumentu jest niezapisany szkic. Dodaj go do kartoteki albo wyczyść pola przed zmianą konta.');
+ if(guitarInventoryDraftDirty())throw Error('W formularzu instrumentu jest niezapisany szkic. Dodaj go do kartoteki albo wyczyść pola przed zmianą konta.');
  if(GUITAR_SCOPE.mode===target&&GUITAR_SCOPE.uid===uid)return guitarScopeInfo();
  const before=guitarGetLocalSnapshot(),fp=guitarFinger(before);
  if(GUITAR_SCOPE.mode==='account'&&fp!==guitarSyncedFingerprint&&(!guitarSwitchBackup||guitarSwitchBackup.epoch!==epoch||guitarSwitchBackup.backupId!==backupId||guitarSwitchBackup.fingerprint!==fp||backupConfirmed!==true))throw Error('Najpierw zapisz kopię bieżącego konta albo potwierdź jego synchronizację.');
@@ -2883,15 +2944,60 @@ function guitarUpsertInstrument({localId,kind='instrument',payload}={}){
  const next=guitarAccountInventory.slice();if(old<0)next.push(record);else next[old]=record;
  guitarValidateSnapshot({app:'guitar',schemaVersion:1,records:[guitarGetLocalSnapshot().records[0],...next]});guitarAccountInventory=next;guitarInvalidate();guitarRenderAccounts();return guitarClone(record);
 }
+function guitarInventoryTitle(r){return [r.payload.maker,r.payload.model,r.payload.variant,r.payload.type].filter(Boolean).join(' · ')||'Instrument';}
+function guitarClearInventoryForm(){
+ guitarEditingId=null;guitarEditingBase=null;for(const name of GUITAR_INSTRUMENT_FIELDS)$(guitarFieldId(name)).value='';
+ $('guitarAccountFormHeading').textContent='Dodaj instrument';$('guitarAccountAdd').textContent='Dodaj do szkicu';$('guitarAccountForm').open=false;guitarUpdateInstrumentType();
+}
+function guitarUpdateInstrumentType(){
+ const type=String($('guitarAccountType').value||'').trim().toLowerCase();
+ const acoustic=/akust|klasy|flamenco|acoustic|classical|hollow/.test(type),electric=/elektry|electric|solid|basow|bass/.test(type);
+ $('guitarAcousticFields').hidden=electric&&!acoustic&&!['top','back','sides','bracing'].some(name=>$(guitarFieldId(name)).value.trim());
+}
+function guitarEditInventory(r){
+ if(guitarPrivateUiLocked||guitarDeferredGuest)return;
+ if(guitarInventoryDraftDirty()&&!confirm('Odrzucić niezapisane zmiany bieżącego formularza?'))return;
+ guitarEditingId=r.localId;guitarEditingBase=JSON.stringify(r);
+ for(const name of GUITAR_INSTRUMENT_FIELDS)$(guitarFieldId(name)).value=r.payload[name]||'';
+ $('guitarAccountFormHeading').textContent='Edytuj: '+guitarInventoryTitle(r);$('guitarAccountAdd').textContent='Zapisz zmiany';$('guitarAccountForm').open=true;guitarUpdateInstrumentType();$('guitarAccountForm').scrollIntoView?.({block:'start'});
+}
+function guitarResetDeletion(){guitarDeletionPlan=null;$('guitarDeletePanel').hidden=true;$('guitarDeleteTarget').textContent='';$('guitarDeleteBackupConfirmed').checked=false;$('guitarDeleteBackupConfirmed').disabled=true;$('guitarDeleteApply').disabled=true;}
+function guitarDeletePlanValid(){const p=guitarDeletionPlan;return p&&p.epoch===GUITAR_SCOPE.epoch&&p.uid===GUITAR_SCOPE.uid&&!guitarPrivateUiLocked&&!guitarDeferredGuest&&guitarFinger(guitarGetLocalSnapshot())===p.fingerprint;}
+function guitarPlanDelete(r){
+ if(guitarPrivateUiLocked||guitarDeferredGuest)return;
+ if(guitarInventoryDraftDirty()){guitarAccountNotice('Najpierw zapisz lub anuluj edycję instrumentu.');return;}
+ const live=guitarAccountInventory.find(x=>x.localId===r.localId);if(!live||JSON.stringify(live)!==JSON.stringify(r)){guitarAccountNotice('Pozycja zmieniła się. Wybierz ją ponownie.');return;}
+ guitarResetDeletion();const snapshot=guitarGetLocalSnapshot();guitarDeletionPlan={id:r.localId,kind:r.kind,epoch:GUITAR_SCOPE.epoch,uid:GUITAR_SCOPE.uid,snapshot,fingerprint:guitarFinger(snapshot),backedUp:false};
+ $('guitarDeleteTarget').textContent='Pozycja do usunięcia: '+guitarInventoryTitle(r)+' · '+(r.payload.owner||'właściciel niepodany')+'. Usunięcie dotyczy tylko bieżącego szkicu; nie usuwa osobnych plików ani danych w chmurze.';
+ $('guitarDeletePanel').hidden=false;$('guitarDeletePanel').scrollIntoView?.({block:'nearest'});
+}
 function guitarRenderAccounts(){
  if(typeof document.createElement!=='function'||!$('guitarAccountStatus'))return;
  $('guitarAccountStatus').textContent=GUITAR_SCOPE.mode==='account'?'Konto — tryb prywatny. Synchronizacja wymaga potwierdzenia przez usługę.':'Gość — ćwiczenia i szkice lokalne. Stan logowania znajdziesz w sekcji Moje konto.';
  $('guitarAccountLogin').disabled=true;$('guitarAccountLogin').hidden=true;$('guitarAccountLogout').hidden=true;
  $('guitarRestoreGuest').hidden=!guitarDeferredGuest;$('guitarRecoveryExport').hidden=!guitarRecoveryForCurrentAccount();$('guitarAccountAdd').disabled=!!guitarDeferredGuest;$('guitarAccountImport').disabled=!!guitarDeferredGuest;
  if(guitarDeferredGuest)$('guitarAccountStatus').textContent='Gość — zakres konta został odłączony. Aktywne ćwiczenie/pętla pozostają lokalne; po ich bezpiecznym zakończeniu przywróć ustawienia gościa.';
+ if(guitarDeletionPlan&&!guitarDeletePlanValid())guitarResetDeletion();
+ const el=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e;};
+ const filter=$('guitarOwnerFilter'),old=filter.value||'',owners=[...new Set(guitarAccountInventory.filter(r=>r.kind==='instrument').map(r=>r.payload.owner).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
+ filter.replaceChildren();let all=el('option','Wszyscy');all.value='';filter.append(all);
+ const missing=guitarAccountInventory.some(r=>r.kind==='instrument'&&!r.payload.owner);if(missing){const o=el('option','Właściciel niepodany');o.value='none';filter.append(o);}
+ for(const owner of owners){const o=el('option',owner);o.value='owner:'+owner;filter.append(o);}filter.value=old==='none'&&missing||owners.some(o=>'owner:'+o===old)?old:'';
  $('guitarAccountList').replaceChildren();
- for(const r of guitarAccountInventory){const li=document.createElement('li');const title=[r.payload.maker,r.payload.model,r.payload.type].filter(Boolean).join(' · ');li.textContent=title+' — tylko ja';$('guitarAccountList').append(li)}
- $('guitarAccountInventoryStatus').textContent=guitarAccountInventory.length?`${guitarAccountInventory.length} pozycji w bieżącym szkicu/kartotece.`:'Brak instrumentów w bieżącym szkicu/kartotece.';
+ const visible=guitarAccountInventory.filter(r=>!filter.value||(r.kind==='instrument'&&(filter.value==='none'?!r.payload.owner:'owner:'+r.payload.owner===filter.value)));
+ const sections=[['Identyfikacja i źródła',['variant','year','catalogueYear','catalogueUrl','source']],['Budowa',['body','top','back','sides','bracing','neck','fretboard','scaleLength','nutWidth','frets','finish']],['Osprzęt i elektronika',['bridge','tuners','pickups','electronics']],['Struny i ustawienia',['strings','tuning','setup']],['Specyfikacja i aktualny stan',['generalSpec','actualSpec']],['Serwis i zmiany',['serviceHistory','changeHistory']],['Dane prywatne',['serial','purchase','price','notes']]];
+ for(const r of visible){
+  const li=el('li',guitarInventoryTitle(r)+' — tylko ja');li.className='guitar-instrument-card';
+  if(r.kind==='instrument_part')li.append(el('p','Osobny rekord części (bez przypisania do instrumentu).'));
+  else li.append(el('p','Właściciel: '+(r.payload.owner||'niepodany')));
+  const details=el('details');details.className='guitar-instrument-details';details.append(el('summary','Specyfikacja i historia'));
+  const groups=r.kind==='instrument'?sections:[['Dane części',GUITAR_PART_FIELDS]];
+  for(const [label,fields] of groups){const populated=fields.filter(name=>Object.hasOwn(r.payload,name));if(!populated.length)continue;const group=el('details');group.append(el('summary',label));for(const name of populated){const line=el('p');line.append(el('strong',(GUITAR_FIELD_LABELS[name]||name)+': '));if(name==='catalogueUrl'){const link=el('a',r.payload[name]);link.href=guitarCatalogueUrl(r.payload[name]);link.target='_blank';link.rel='noopener noreferrer';line.append(link);}else line.append(el('span',r.payload[name]));group.append(line);}details.append(group);}
+  li.append(details);const controls=el('div');controls.className='row';
+  if(r.kind==='instrument'){const edit=el('button','Edytuj');edit.type='button';edit.setAttribute('aria-label','Edytuj '+guitarInventoryTitle(r));edit.disabled=!!guitarDeferredGuest;edit.onclick=()=>guitarEditInventory(r);controls.append(edit);}
+  const remove=el('button','Usuń ze szkicu');remove.type='button';remove.setAttribute('aria-label','Usuń ze szkicu '+guitarInventoryTitle(r));remove.disabled=!!guitarDeferredGuest;remove.onclick=()=>guitarPlanDelete(r);controls.append(remove);li.append(controls);$('guitarAccountList').append(li);
+ }
+ const count=guitarAccountInventory.filter(r=>r.kind==='instrument').length;$('guitarAccountInventoryStatus').textContent=count?`Instrumenty: ${count}; widoczne pozycje: ${visible.length}.`:'Brak instrumentów w bieżącym szkicu/kartotece.';
 }
 function guitarAccountNotice(text){$('guitarAccountNotice').textContent=text}
 async function guitarDownloadSnapshot(snapshot,prefix='Gitara-kopia'){
@@ -2907,8 +3013,15 @@ function initGuitarAccounts(){
  window.GuitarAccountsAdapter=Object.freeze({getLocalSnapshot:guitarBridgeSnapshot,listRecords:()=>guitarBridgeSnapshot().records,previewImport:guitarPreviewImport,backupForImport:guitarBackupForImport,applyImportedSnapshot:guitarApplyImportedSnapshot,backupForScopeChange:guitarBackupForScopeChange,scopeInfo:guitarScopeInfo,prepareShare:guitarPrepareShare,upsertInstrument:guitarUpsertInstrument});
  $('guitarRestoreGuest').onclick=()=>{try{if(!guitarTryRestoreDeferred())throw Error('Zatrzymaj ćwiczenie; jeśli masz pętlę w Looperze, zapisz ją przed wyczyszczeniem.');guitarAccountNotice('Przywrócono oddzielne ustawienia gościa.')}catch(err){guitarAccountNotice(err.message)}};
  $('guitarRecoveryExport').onclick=async()=>{const r=guitarRecoveryForCurrentAccount();if(!r)return;try{await guitarDownloadSnapshot(r,'Gitara-kopia-odzyskiwania-konta');guitarAccountNotice('Zapisz kopię lokalną, a potem możesz ją świadomie wczytać. Nie wysłano danych do chmury.')}catch(err){guitarAccountNotice(err.message)}};
- $('guitarAccountAdd').onclick=()=>{try{guitarUpsertInstrument({payload:{maker:$('guitarAccountMaker').value, model:$('guitarAccountModel').value,type:$('guitarAccountType').value,tuning:$('guitarAccountTuning').value,generalSpec:$('guitarAccountSpec').value}});for(const id of ['guitarAccountMaker','guitarAccountModel','guitarAccountType','guitarAccountTuning','guitarAccountSpec'])$(id).value='';guitarAccountNotice('Dodano prywatny szkic. Zapis w chmurze wymaga konta; na razie można pobrać kopię JSON.')}catch(err){guitarAccountNotice(err.message)}};
- $('guitarAccountExport').onclick=async()=>{try{await guitarDownloadSnapshot(guitarGetLocalSnapshot());guitarAccountNotice('Kopia jest przygotowana. Zachowaj plik w Plikach. Nagrania i wybór wejścia audio nie są w tej kopii.')}catch(err){guitarAccountNotice(err.message)}};
+ guitarInventoryDraftDirty=()=>{const values=guitarReadForm(),base=guitarEditingBase?JSON.parse(guitarEditingBase).payload:{};return GUITAR_INSTRUMENT_FIELDS.some(name=>String(values[name]||'').trim()!==(base[name]||''));};
+ $('guitarAccountType').oninput=guitarUpdateInstrumentType;$('guitarOwnerFilter').onchange=guitarRenderAccounts;
+ $('guitarAccountCancelEdit').onclick=()=>{if(guitarInventoryDraftDirty()&&!confirm('Odrzucić niezapisane zmiany?'))return;guitarClearInventoryForm();guitarAccountNotice('Formularz zamknięty. Kartoteka bez zmian.');};
+ $('guitarAccountAdd').onclick=()=>{try{if(guitarEditingId){const actual=guitarAccountInventory.find(r=>r.localId===guitarEditingId);if(!actual||JSON.stringify(actual)!==guitarEditingBase)throw Error('Pozycja zmieniła się. Anuluj edycję i otwórz ją ponownie.');}guitarUpsertInstrument({localId:guitarEditingId||undefined,payload:guitarReadForm()});guitarClearInventoryForm();guitarAccountNotice('Zapisano prywatny szkic. Przed zamknięciem karty zapisz kopię JSON.');}catch(err){guitarAccountNotice(err.message)}};
+ $('guitarDeleteBackup').onclick=async()=>{try{if(!guitarDeletePlanValid())throw Error('Dane się zmieniły. Wybierz pozycję ponownie.');const p=guitarDeletionPlan;const result=await guitarDownloadSnapshot(p.snapshot,'Gitara-przed-usunieciem');if(result==='cancelled'||guitarDeletionPlan!==p||!guitarDeletePlanValid())return;p.backedUp=true;$('guitarDeleteBackupConfirmed').disabled=false;guitarAccountNotice('Zapisz pobrany plik. Potwierdź zachowanie kopii przed usunięciem.');}catch(err){guitarAccountNotice(err.message)}};
+ $('guitarDeleteBackupConfirmed').onchange=()=>{$('guitarDeleteApply').disabled=!guitarDeletionPlan?.backedUp||!$('guitarDeleteBackupConfirmed').checked;};
+ $('guitarDeleteCancel').onclick=()=>{guitarResetDeletion();guitarAccountNotice('Anulowano usunięcie.');};
+ $('guitarDeleteApply').onclick=()=>{try{if(guitarInventoryDraftDirty()||!guitarDeletePlanValid()||!guitarDeletionPlan.backedUp||!$('guitarDeleteBackupConfirmed').checked)throw Error('Najpierw wybierz pozycję i potwierdź aktualną kopię.');const id=guitarDeletionPlan.id;if(!confirm('Usunąć wyłącznie wskazaną pozycję z bieżącego szkicu?'))return;guitarAccountInventory=guitarAccountInventory.filter(r=>r.localId!==id);guitarResetDeletion();guitarInvalidate();if(guitarEditingId===id)guitarClearInventoryForm();guitarRenderAccounts();guitarAccountNotice('Usunięto wskazaną pozycję z bieżącego szkicu.');}catch(err){guitarAccountNotice(err.message)}};
+ $('guitarAccountExport').onclick=async()=>{try{if(guitarInventoryDraftDirty())throw Error('Najpierw zapisz lub anuluj edycję, aby kopia zawierała aktualny stan.');await guitarDownloadSnapshot(guitarGetLocalSnapshot());guitarAccountNotice('Kopia jest przygotowana. Zachowaj plik w Plikach. Nagrania i wybór wejścia audio nie są w tej kopii.')}catch(err){guitarAccountNotice(err.message)}};
  let inputSnapshot=null,plan=null,backup=null,previewToken=0;
  function cleanImport(){inputSnapshot=null;plan=null;backup=null;previewToken++;$('guitarAccountImportPanel').hidden=true;$('guitarAccountBackupConfirmed').checked=false;$('guitarAccountBackupConfirmed').disabled=true;$('guitarAccountApplyImport').disabled=true;}
  function planImport(){plan=guitarPreviewImport(inputSnapshot,{mode:$('guitarAccountImportMode').value});backup=null;$('guitarAccountBackupConfirmed').checked=false;$('guitarAccountBackupConfirmed').disabled=true;$('guitarAccountApplyImport').disabled=true;$('guitarAccountImportSummary').textContent=`Nowe: ${plan.added.length}, zgodne: ${plan.same.length}, konflikty: ${plan.conflicts.length}, usunięte przy zastąpieniu: ${plan.removed.length}. ${plan.mode==='merge'?'Konflikty pozostaną bez zmian.':'Zastąpienie zmieni istniejące rekordy i ustawienia.'}`;}
@@ -2918,8 +3031,8 @@ function initGuitarAccounts(){
  $('guitarAccountBackupConfirmed').onchange=()=>{$('guitarAccountApplyImport').disabled=!backup||!$('guitarAccountBackupConfirmed').checked;};
  $('guitarAccountApplyImport').onclick=()=>{if(!confirm('Wczytać wskazaną kopię zgodnie z pokazanym zakresem?'))return;try{guitarApplyImportedSnapshot(inputSnapshot,{mode:plan.mode,confirmed:true,backupConfirmed:$('guitarAccountBackupConfirmed').checked,planId:plan.planId,backupId:backup?.backupId});cleanImport();guitarAccountNotice('Wczytano do bieżącego szkicu. Nagrania i osobne pliki nie zostały zmienione.')}catch(err){guitarAccountNotice(err.message)}};
  $('guitarAccountCancelImport').onclick=()=>{cleanImport();guitarAccountNotice('Anulowano wczytanie. Dane nie zostały zmienione.');};
- guitarCancelPendingImportUI=()=>cleanImport();
- guitarClearAccountDraftUI=()=>{cleanImport();for(const id of ['guitarAccountMaker','guitarAccountModel','guitarAccountType','guitarAccountTuning','guitarAccountSpec'])$(id).value='';guitarAccountNotice('');};
+ guitarCancelPendingImportUI=()=>{cleanImport();guitarResetDeletion();};
+ guitarClearAccountDraftUI=()=>{cleanImport();guitarResetDeletion();guitarClearInventoryForm();$('guitarOwnerFilter').value='';guitarAccountNotice('');};
  guitarRenderAccounts();
 }
 
@@ -2998,15 +3111,15 @@ function guitarBeforeAuthRedirect(){
  if($('tutorialDialog')?.open)throw Error('Najpierw zamknij film instruktażowy.');
  if(guitarIsolationFailed)throw Error('Zabezpiecz lokalną pętlę WAV i otwórz aplikację ponownie przed logowaniem.');
  if(guitarDeferredGuest||guitarMediaBusy())throw Error('Logowanie może przeładować stronę. Najpierw zatrzymaj aktywne ćwiczenia i zapisz pętlę WAV; dopiero po zapisaniu wyczyść bieżące nagranie w module Looper.');
- if(['guitarAccountMaker','guitarAccountModel','guitarAccountType','guitarAccountTuning','guitarAccountSpec'].some(id=>$(id)?.value?.trim()))throw Error('Dodaj niezapisany szkic instrumentu i wykonaj nową kopię albo wyczyść pola przed logowaniem.');
- if(!$('guitarAccountImportPanel').hidden)throw Error('Zakończ lub anuluj otwarty podgląd importu przed logowaniem.');
+ if(guitarInventoryDraftDirty())throw Error('Dodaj niezapisany szkic instrumentu i wykonaj nową kopię albo wyczyść pola przed logowaniem.');
+ if(!$('guitarAccountImportPanel').hidden||!$('guitarDeletePanel').hidden)throw Error('Zakończ lub anuluj otwarty podgląd importu przed logowaniem.');
  return true;
 }
 // Describes the actual validated snapshot frozen by the upload preview. A model
 // name alone is not evidence that private notes or serials are absent.
 function guitarDescribeSnapshot(raw){
  const value=guitarValidateSnapshot(raw),items=value.records.filter(r=>r.kind!=='settings');
- const fields={serial:'Numery seryjne',purchase:'Informacje o zakupie',price:'Ceny',notes:'Prywatne notatki'};
+ const fields={serial:'Numery seryjne',purchase:'Informacje o zakupie',price:'Ceny',notes:'Prywatne notatki',owner:'Właściciele w domu',source:'Źródła i pewność identyfikacji',serviceHistory:'Historia serwisu',changeHistory:'Historia zmian',actualSpec:'Faktyczny stan'};
  const lines=[`Instrumenty: ${items.filter(r=>r.kind==='instrument').length}; części: ${items.filter(r=>r.kind==='instrument_part').length}.`];
  const settings=value.records.find(r=>r.kind==='settings');
  if(settings){lines.push('Ustawienia ćwiczeń: zapis nut, widok, brzmienie i głośność, ustawienia stroju, metronomu i loopera oraz konfiguracja podkładu (akordy, rytm i nazwa).');}
@@ -3098,7 +3211,7 @@ function initApplication() {
 initApplication();
 })();
 </script>
-<script type="module" src="./accounts-entry.mjs?v=guitar-accounts-7821a888b5cb59c5"></script>
+<script type="module" src="./accounts-entry.mjs?v=guitar-accounts-e73d1b173ce3474c"></script>
 <script>
 (function registerOfflineApp(){
  const status=document.getElementById('pwaStatus');
