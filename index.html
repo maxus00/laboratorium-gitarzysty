@@ -493,7 +493,7 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
  </div>
 </details>
 <details class="manual-panel" id="manual">
- <summary><span class="manual-icon" aria-hidden="true">?</span> Instrukcja i udostępnianie <span class="manual-version">v26 · kartoteka gitar · WWW</span></summary>
+ <summary><span class="manual-icon" aria-hidden="true">?</span> Instrukcja i udostępnianie <span class="manual-version">v27 · samouczek z lektorem · WWW</span></summary>
  <div class="manual-body">
   <h2>Jak korzystać z aplikacji</h2><p>Tryb gościa zachowuje wszystkie podstawowe narzędzia. Rozwiń Moje instrumenty, dodaj lub edytuj instrument, wybierz właściciela i uzupełnij źródła, budowę, osprzęt, ustawienia, serwis oraz dane prywatne. Kartoteka instrumentów i osobiste ustawienia mogą być zapisane ręcznie w kopii JSON; nie zawiera ona nagrań, uprawnień, wejścia audio ani prywatnych dokumentów. WAV zapisuj osobno. W sekcji Moje konto wybierz zapis, pobranie lub udostępnianie. Kopie, import i dodatkowe ustawienia są dostępne po rozwinięciu opcji zaawansowanych. Zapis na koncie wymaga rzeczywistej zweryfikowanej sesji, wybrania zakresu, podglądu i kopii. Czułość tunera, opcja redukcji szumu oraz stan samouczka pozostają ustawieniami tego urządzenia. Domyślna widoczność: tylko ja; wyłącznie jawnie wybrane pola techniczne po potwierdzeniu można udostępnić. Nie ma automatycznej migracji z tego urządzenia.</p><p>Samodzielny przewodnik do nauki teorii muzyki i ćwiczeń gitarowych. Wersja internetowa nie wymaga konta do ćwiczeń. Po przygotowaniu trybu offline można z niej korzystać bez internetu, o ile przeglądarka zachowała pliki. Mikrofon wymaga zezwolenia zgodnej przeglądarki.</p>
   <div class="row"><button id="tutorialOpen" type="button">▶ Film instruktażowy</button><span id="tutorialHelpStatus" role="status"></span></div>
@@ -733,13 +733,13 @@ body:has(.loop-timefields input:focus) .workspace-bar{position:relative;top:auto
 <section id="quiz" class="below"><h2>5. Szybki sprawdzian</h2><p id="question"></p><div id="answers" class="row"></div><div id="feedback" class="quiz-feedback" role="status"></div><button id="nextQ">Następne pytanie</button></section>
 <footer>Samodzielny przewodnik edukacyjny • 12 tonacji durowych i 12 relatywnych molowych • opcjonalny odsłuch pojedynczych akordów i dźwięków</footer>
 </main>
-<dialog id="tutorialDialog" data-tutorial-narration="guitar" aria-labelledby="tutorialTitle" aria-describedby="tutorialDescription">
+<dialog id="tutorialDialog" aria-labelledby="tutorialTitle" aria-describedby="tutorialDescription">
  <button id="tutorialClose" class="tutorial-dismiss" type="button" aria-label="Zamknij samouczek">×</button>
  <h2 id="tutorialTitle">Witaj w Laboratorium gitarzysty!</h2>
- <p id="tutorialDescription">Samouczek pokazuje najważniejsze funkcje na ilustracjach. Film ma polskie napisy i opcjonalnego lektora z głosem urządzenia.</p>
+ <p id="tutorialDescription">Samouczek pokazuje najważniejsze funkcje na ilustracjach. Film ma polskie napisy i wbudowanego polskiego lektora. Dźwięk jest domyślnie włączony po naciśnięciu „Odtwórz film”.</p>
  <div class="tutorial-stage">
-  <button id="tutorialPlay" data-tutorial-play type="button">▶ Odtwórz film</button>
-  <video id="tutorialVideo" playsinline controls muted preload="none" hidden aria-label="Film instruktażowy z polskimi napisami"></video><div class="tutorial-narration-controls"><button type="button" data-tutorial-voice-toggle aria-pressed="false" style="min-height:44px">Lektor: wyłączony</button><p class="muted" data-tutorial-voice-status role="status" aria-live="polite">Napisy po polsku są zawsze dostępne.</p></div>
+  <button id="tutorialPlay" type="button">▶ Odtwórz film</button>
+  <video id="tutorialVideo" playsinline controls preload="none" hidden aria-label="Film instruktażowy z polskimi napisami i lektorem"></video><button id="tutorialVoice" type="button" aria-pressed="true" style="min-height:44px">Lektor: włączony</button>
   <p id="tutorialStatus" role="status" aria-live="polite">Dotknij przycisku, aby pobrać i odtworzyć.</p>
  </div>
  <div class="tutorial-actions"><button type="button" id="tutorialSkip">Pomiń / przejdź do aplikacji</button></div>
@@ -2746,6 +2746,16 @@ function tutorialAvailable(){
  const dialog=$('tutorialDialog');
  return !!dialog&&typeof dialog.showModal==='function'&&typeof dialog.close==='function';
 }
+function tutorialSyncVoice(){
+ const video=$('tutorialVideo'),button=$('tutorialVoice'),enabled=!video.muted;
+ button.setAttribute('aria-pressed',String(enabled));
+ button.textContent=enabled?'Lektor: włączony':'Lektor: wyłączony';
+}
+function tutorialToggleVoice(){
+ const video=$('tutorialVideo');
+ video.muted=!video.muted;
+ tutorialSyncVoice();
+}
 function tutorialReleaseVideo(){
  const video=$('tutorialVideo');tutorialMediaToken++;
  if(!tutorialLoaded)return;
@@ -2768,6 +2778,7 @@ function tutorialOpen(first=false){
  $('tutorialHelpStatus').textContent='';$('tutorialTitle').textContent=first?'Witaj w Laboratorium gitarzysty!':'Film instruktażowy';
  $('tutorialStatus').textContent='Dotknij przycisku, aby pobrać i odtworzyć.';
  try{dialog.showModal();}catch(_){return false;}
+ $('tutorialVideo').muted=false;tutorialSyncVoice();
  tutorialMarkSeen();return true;
 }
 function tutorialPlay(){
@@ -2776,7 +2787,7 @@ function tutorialPlay(){
  tutorialLoaded=true;video.hidden=false;$('tutorialPlay').hidden=true;
  $('tutorialStatus').textContent='Ładowanie filmu…';
  try{
-  video.src='./tutorial.mp4';video.muted=true;
+  video.src='./tutorial-v27.mp4';
   const playing=video.play();
   if(playing&&typeof playing.catch==='function')playing.catch(()=>{
    if(tutorialLoaded&&token===tutorialMediaToken)$('tutorialStatus').textContent='Jeśli film się nie rozpoczął, użyj przycisku odtwarzania na filmie. Sprawdź połączenie z internetem.';
@@ -2792,10 +2803,12 @@ function initTutorial(){
  const close=()=>{tutorialReleaseVideo();if(dialog.open)dialog.close();};
  $('tutorialClose').onclick=close;$('tutorialSkip').onclick=close;
  $('tutorialPlay').onclick=tutorialPlay;
+ $('tutorialVoice').onclick=tutorialToggleVoice;
  dialog.addEventListener('close',tutorialReleaseVideo);
  dialog.addEventListener('cancel',tutorialReleaseVideo);
  const video=$('tutorialVideo');
- video.addEventListener('playing',()=>{if(dialog.open&&tutorialLoaded)$('tutorialStatus').textContent='Film z polskimi napisami.';});
+ video.addEventListener('volumechange',tutorialSyncVoice);
+ video.addEventListener('playing',()=>{if(dialog.open&&tutorialLoaded)$('tutorialStatus').textContent='Film z polskimi napisami i lektorem.';});
  video.addEventListener('error',()=>{
   if(!dialog.open||!tutorialLoaded)return;
   tutorialReleaseVideo();
@@ -3211,7 +3224,7 @@ function initApplication() {
 initApplication();
 })();
 </script>
-<script type="module" src="./accounts-entry.mjs?v=guitar-accounts-e73d1b173ce3474c"></script>
+<script type="module" src="./accounts-entry.mjs?v=guitar-accounts-b10b62e849e0d5d9"></script>
 <script>
 (function registerOfflineApp(){
  const status=document.getElementById('pwaStatus');
@@ -3235,4 +3248,4 @@ initApplication();
  }).catch(()=>{status.textContent='Nie udało się przygotować trybu offline. Strona działa przez internet.';});
 })();
 
-</script><script type="module" src="./tutorial-narration.mjs?v=f507d27ac91b5687"></script></body></html>
+</script></body></html>
