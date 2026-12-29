@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Moja Gitara: propozycja technicznej specyfikacji",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "instrument"
+  ],
+  "properties": {
+    "format": {
+      "const": "guitar-ai-spec-v1"
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maker": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "type": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "catalogueYear": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "catalogueUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "pattern": "^https://"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "top": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "back": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "sides": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "bracing": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "neck": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "fretboard": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "scaleLength": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "nutWidth": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "frets": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "finish": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "bridge": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "tuners": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "pickups": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "electronics": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "strings": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "tuning": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "generalSpec": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "maker"
+          ],
+          "properties": {
+            "maker": {
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "required": [
+            "model"
+          ],
+          "properties": {
+            "model": {
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
