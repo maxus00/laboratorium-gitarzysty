@@ -1,2 +1,1 @@
-// Public client configuration only. No private credentials.
-export const accountsConfig=Object.freeze({"enabled":false,"projectUrl":"","publishableKey":""});
+export const accountsConfig=Object.freeze({enabled:false,erasureEnabled:false,projectUrl:"",publishableKey:"",canonicalOrigin:"https://maxus00.github.io",canonicalPath:"/laboratorium-gitarzysty/"});

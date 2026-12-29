@@ -1,0 +1,11 @@
+{
+  "format": "guitar-ai-spec-v1",
+  "instrument": {
+    "maker": "Przykładowy producent (fikcyjny)",
+    "model": "Model testowy",
+    "type": "Akustyczna",
+    "source": "Dane syntetyczne, bez potwierdzenia katalogowego.",
+    "top": "Przykładowy świerk",
+    "tuning": "E A D G H E"
+  }
+}
